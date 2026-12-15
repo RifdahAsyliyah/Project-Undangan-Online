@@ -10,10 +10,19 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
 
   <!-- 1. COVER AMPLOP (DEEP BURGUNDY) -->
   <div id="cover" class="cover">
     <div class="cover-frame">
+      <svg class="cover-corner cover-tl" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M2 24V6C2 3.8 3.8 2 6 2H24" stroke="#E2BE84" stroke-width="1.3"/>
+        <circle cx="10" cy="10" r="3" fill="#E6B3B0" fill-opacity="0.7"/>
+      </svg>
+      <svg class="cover-corner cover-br" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M2 24V6C2 3.8 3.8 2 6 2H24" stroke="#E2BE84" stroke-width="1.3"/>
+        <circle cx="10" cy="10" r="3" fill="#E6B3B0" fill-opacity="0.7"/>
+      </svg>
       <div class="cover-ornament" aria-hidden="true">
         <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
           <path d="M4 12H26M46 12H68" stroke="#E2BE84" stroke-width="1.2" stroke-linecap="round"/>
@@ -54,23 +63,51 @@
 
   <!-- HERO -->
   <section class="hero">
-    <svg class="floral-corner floral-tl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <circle cx="38" cy="38" r="26" fill="#5E0B26"/>
-      <circle cx="42" cy="40" r="14" fill="#7A1636"/>
-      <circle cx="78" cy="28" r="18" fill="#E6B3B0"/>
-      <circle cx="28" cy="78" r="18" fill="#E6B3B0"/>
-      <circle cx="68" cy="64" r="12" fill="#C6934B" fill-opacity="0.6"/>
-      <path d="M18 112C38 80 70 64 114 60" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
-      <path d="M56 22C84 30 102 48 116 74" stroke="#5E0B26" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
+    <svg class="floral-corner floral-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M18 168C44 114 92 78 164 62" stroke="#C6934B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65"/>
+      <path d="M72 22C102 44 124 72 138 108" stroke="#7A1636" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45"/>
+      <ellipse cx="108" cy="54" rx="18" ry="8" transform="rotate(-28 108 54)" fill="#C6934B" fill-opacity="0.35"/>
+      <ellipse cx="64" cy="112" rx="18" ry="8" transform="rotate(42 64 112)" fill="#C6934B" fill-opacity="0.35"/>
+      <ellipse cx="138" cy="84" rx="15" ry="7" transform="rotate(14 138 84)" fill="#7A1636" fill-opacity="0.28"/>
+      <g transform="translate(48 48)">
+        <circle cx="0" cy="0" r="28" fill="#5E0B26"/>
+        <circle cx="-8" cy="-6" r="18" fill="#7A1636"/>
+        <circle cx="8" cy="6" r="16" fill="#8E1D41"/>
+        <circle cx="0" cy="0" r="9" fill="#E2BE84" fill-opacity="0.7"/>
+      </g>
+      <g transform="translate(104 34)">
+        <circle cx="0" cy="0" r="20" fill="#E6B3B0"/>
+        <circle cx="-5" cy="-4" r="12" fill="#F4D4D1"/>
+        <circle cx="4" cy="4" r="7" fill="#C6934B" fill-opacity="0.55"/>
+      </g>
+      <g transform="translate(36 108)">
+        <circle cx="0" cy="0" r="19" fill="#E6B3B0"/>
+        <circle cx="4" cy="-4" r="11" fill="#F4D4D1"/>
+        <circle cx="-3" cy="3" r="6" fill="#C6934B" fill-opacity="0.55"/>
+      </g>
     </svg>
-    <svg class="floral-corner floral-br" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <circle cx="38" cy="38" r="26" fill="#5E0B26"/>
-      <circle cx="42" cy="40" r="14" fill="#7A1636"/>
-      <circle cx="78" cy="28" r="18" fill="#E6B3B0"/>
-      <circle cx="28" cy="78" r="18" fill="#E6B3B0"/>
-      <circle cx="68" cy="64" r="12" fill="#C6934B" fill-opacity="0.6"/>
-      <path d="M18 112C38 80 70 64 114 60" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
-      <path d="M56 22C84 30 102 48 116 74" stroke="#5E0B26" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
+    <svg class="floral-corner floral-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M18 168C44 114 92 78 164 62" stroke="#C6934B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65"/>
+      <path d="M72 22C102 44 124 72 138 108" stroke="#7A1636" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45"/>
+      <ellipse cx="108" cy="54" rx="18" ry="8" transform="rotate(-28 108 54)" fill="#C6934B" fill-opacity="0.35"/>
+      <ellipse cx="64" cy="112" rx="18" ry="8" transform="rotate(42 64 112)" fill="#C6934B" fill-opacity="0.35"/>
+      <ellipse cx="138" cy="84" rx="15" ry="7" transform="rotate(14 138 84)" fill="#7A1636" fill-opacity="0.28"/>
+      <g transform="translate(48 48)">
+        <circle cx="0" cy="0" r="28" fill="#5E0B26"/>
+        <circle cx="-8" cy="-6" r="18" fill="#7A1636"/>
+        <circle cx="8" cy="6" r="16" fill="#8E1D41"/>
+        <circle cx="0" cy="0" r="9" fill="#E2BE84" fill-opacity="0.7"/>
+      </g>
+      <g transform="translate(104 34)">
+        <circle cx="0" cy="0" r="20" fill="#E6B3B0"/>
+        <circle cx="-5" cy="-4" r="12" fill="#F4D4D1"/>
+        <circle cx="4" cy="4" r="7" fill="#C6934B" fill-opacity="0.55"/>
+      </g>
+      <g transform="translate(36 108)">
+        <circle cx="0" cy="0" r="19" fill="#E6B3B0"/>
+        <circle cx="4" cy="-4" r="11" fill="#F4D4D1"/>
+        <circle cx="-3" cy="3" r="6" fill="#C6934B" fill-opacity="0.55"/>
+      </g>
     </svg>
 
     <div class="container reveal">
@@ -113,7 +150,7 @@
       <div class="section-header">
         <p class="section-tag">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
         <h2 class="section-title">Mempelai</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
         <p class="section-intro">
           Maha suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.<br />
           Ya Allah, perkenankanlah kami menikahkan putra-putri kami:
@@ -147,7 +184,7 @@
       <div class="section-header">
         <p class="section-tag">Rangkaian Acara</p>
         <h2 class="section-title">Waktu &amp; Tempat</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
         <p class="section-intro">
           Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan acara Akad &amp; Resepsi pernikahan putra-putri kami, yang Insya Allah akan diselenggarakan pada:
         </p>
@@ -188,7 +225,7 @@
       <div class="section-header">
         <p class="section-tag">Perjalanan Kami</p>
         <h2 class="section-title">Kisah Singkat</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
       </div>
 
       <div class="timeline">
@@ -214,7 +251,7 @@
       <div class="section-header">
         <p class="section-tag">Momen Bahagia</p>
         <h2 class="section-title">Galeri Foto Prewed</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
         <p class="section-intro">Potret kebersamaan kami sebelum melangkah ke hari bahagia.</p>
       </div>
 
@@ -241,7 +278,7 @@
       <div class="section-header">
         <p class="section-tag">Doa &amp; Konfirmasi</p>
         <h2 class="section-title">Ucapan &amp; RSVP</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
         <p class="section-intro">Kirimkan doa terbaik serta konfirmasi kehadiran Anda untuk kami.</p>
       </div>
 
@@ -276,7 +313,7 @@
       <div class="section-header">
         <p class="section-tag">Tanda Kasih</p>
         <h2 class="section-title">Amplop Digital</h2>
-        <div class="divider"></div>
+        <div class="divider"><span>&#10047;</span></div>
       </div>
 
       <div class="card gift-box">
@@ -296,7 +333,7 @@
     <div class="container">
       <p style="font-size: 0.84rem; opacity: 0.92; margin-bottom: 1rem;">
         <strong>Turut Mengundang:</strong><br />
-        Jayadi &amp; Nurmawan sekeluarga 
+        Jayadi &amp; Nurmawan sekeluarga
         <br />
         Darius Surbakti (Alm) &amp; Juliana Br Sembiring sekeluarga
       </p>

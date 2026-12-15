@@ -2,6 +2,23 @@
   // === KONFIGURASI GOOGLE SHEETS ===
   const GOOGLE_SCRIPT_URL = '';
 
+  // 0. Animasi Kelopak Bunga Jatuh Halus
+  const petalsLayer = document.getElementById('petals-layer');
+  if (petalsLayer) {
+    const colors = ['#E6B3B0', '#F2D0CD', '#C6934B', '#7A1636'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (9 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.width = (10 + Math.random() * 7) + 'px';
+      p.style.height = (13 + Math.random() * 8) + 'px';
+      petalsLayer.appendChild(p);
+    }
+  }
+
   // 1. Scroll Reveal Animation
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -345,7 +362,7 @@
     showToast('Terima kasih atas ucapan dan doanya!');
   });
 
-  // 8. Salin Rekening & Link Tamu
+  // 8. Salin Rekening
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
