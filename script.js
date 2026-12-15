@@ -57,21 +57,12 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  // 3. Musik Latar (Pakai assets/musik.mp3 jika ada, fallback ke instrumen Web Audio)
+  // 3. Musik Latar (Langsung putar assets/musik.mp3 agar jalan di iPhone & Android)
   let audioCtx = null;
   let musicInterval = null;
   let isPlaying = false;
-  let useFileAudio = false;
   const bgAudio = document.getElementById('bg-audio');
   const musicBtn = document.getElementById('music-toggle');
-  const musicTrackName = document.getElementById('music-track-name');
-
-  bgAudio.addEventListener('canplaythrough', () => {
-    useFileAudio = true;
-    if (musicTrackName.textContent === 'Instrumen Romantis') {
-      musicTrackName.textContent = 'Lagu Undangan';
-    }
-  });
 
   const progression = [
     { bass: 130.81, chord: [261.63, 329.63, 392.00], melody: 659.25 },
@@ -124,11 +115,15 @@
 
   function startMusic() {
     if (isPlaying) return;
-    if (useFileAudio) {
-      bgAudio.play().then(() => {
-        isPlaying = true;
-        musicBtn.classList.add('playing');
-      }).catch(() => startSynth());
+    const hasSrc = bgAudio.getAttribute('src') && bgAudio.getAttribute('src').trim() !== '';
+    if (hasSrc) {
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+      bgAudio.play().catch(() => {
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        startSynth();
+      });
     } else {
       startSynth();
     }
