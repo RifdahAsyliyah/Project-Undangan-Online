@@ -125,17 +125,6 @@
     musicBtn.classList.remove('playing');
   }
 
-  document.getElementById('music-upload').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    stopMusic();
-    useFileAudio = true;
-    bgAudio.src = URL.createObjectURL(file);
-    musicTrackName.textContent = file.name;
-    startMusic();
-    showToast(`Memutar: ${file.name}`);
-  });
-
   musicBtn.addEventListener('click', () => {
     if (isPlaying) { stopMusic(); showToast('Musik dijeda'); }
     else { startMusic(); showToast('Musik diputar'); }
@@ -163,10 +152,10 @@
 
   // 6. Galeri Slider
   let photos = [
-    { id: 1, title: 'Foto Prewed 1 — Momen Lamaran', desc: 'Simpan di assets/prewed-1.jpg', src: null },
-    { id: 2, title: 'Foto Prewed 2 — Outdoor Session', desc: 'Simpan di assets/prewed-2.jpg', src: null },
-    { id: 3, title: 'Foto Prewed 3 — Busana Adat', desc: 'Simpan di assets/prewed-3.jpg', src: null },
-    { id: 4, title: 'Foto Prewed 4 — Menuju Halal', desc: 'Simpan di assets/prewed-4.jpg', src: null }
+    { id: 1, title: 'Foto Prewed 1 — Momen Lamaran', desc: 'assets/prewed-1.jpg', src: 'assets/prewed-1.jpg' },
+    { id: 2, title: 'Foto Prewed 2 — Outdoor Session', desc: 'assets/prewed-2.jpg', src: 'assets/prewed-2.jpg' },
+    { id: 3, title: 'Foto Prewed 3 — Busana Adat', desc: 'assets/prewed-3.jpg', src: 'assets/prewed-3.jpg' },
+    { id: 4, title: 'Foto Prewed 4 — Menuju Halal', desc: 'assets/prewed-4.jpg', src: 'assets/prewed-4.jpg' }
   ];
   let currentSlide = 0;
   let currentLightboxIdx = 0;
@@ -280,19 +269,6 @@
   document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('active'));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
 
-  document.getElementById('prewed-upload').addEventListener('change', (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    photos = files.map((file, idx) => ({
-      id: idx + 1,
-      title: `Foto Prewed ${idx + 1}`,
-      desc: file.name,
-      src: URL.createObjectURL(file)
-    }));
-    renderGallery();
-    showToast(`${files.length} foto prewed dimuat ke slider`);
-  });
-
   renderGallery();
 
   // 7. Ucapan & RSVP
@@ -389,14 +365,6 @@
 
   document.getElementById('btn-copy-rek').addEventListener('click', () => {
     copyText(document.getElementById('rek-number').textContent.trim(), 'Nomor rekening disalin');
-  });
-
-  document.getElementById('btn-gen-link').addEventListener('click', () => {
-    const val = document.getElementById('guest-gen-input').value.trim() || 'Tamu Undangan';
-    const base = window.location.origin !== 'null' ? window.location.origin + window.location.pathname : 'https://undangan-icha-yuda.vercel.app/';
-    const url = `${base}?to=${encodeURIComponent(val)}`;
-    guestNameEl.textContent = val;
-    copyText(url, `Link untuk "${val}" disalin!`);
   });
 
   // 9. Simpan Tanggal (.ics)

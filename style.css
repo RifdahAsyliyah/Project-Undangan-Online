@@ -426,6 +426,8 @@ section { padding: 3.25rem 0; position: relative; }
 .slider-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 
 .slide-item {
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 100%;
   aspect-ratio: 16 / 10;
   position: relative;
