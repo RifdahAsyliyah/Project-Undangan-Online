@@ -152,10 +152,10 @@
 
   // 6. Galeri Slider
   let photos = [
-    { id: 1, title: 'Foto Prewed 1 — Momen Lamaran', desc: 'assets/prewed-1.jpg', src: 'assets/prewed-1.jpg' },
-    { id: 2, title: 'Foto Prewed 2 — Outdoor Session', desc: 'assets/prewed-2.jpg', src: 'assets/prewed-2.jpg' },
-    { id: 3, title: 'Foto Prewed 3 — Busana Adat', desc: 'assets/prewed-3.jpg', src: 'assets/prewed-3.jpg' },
-    { id: 4, title: 'Foto Prewed 4 — Menuju Halal', desc: 'assets/prewed-4.jpg', src: 'assets/prewed-4.jpg' }
+    { id: 1, title: 'Prewed', desc: 'assets/prewed-1.jpg', src: 'assets/prewed-1.jpg' },
+    { id: 2, title: 'Prewed', desc: 'assets/prewed-2.jpg', src: 'assets/prewed-2.jpg' },
+    { id: 3, title: 'Prewed', desc: 'assets/prewed-3.jpg', src: 'assets/prewed-3.jpg' },
+    { id: 4, title: 'Prewed', desc: 'assets/prewed-4.jpg', src: 'assets/prewed-4.jpg' }
   ];
   let currentSlide = 0;
   let currentLightboxIdx = 0;
