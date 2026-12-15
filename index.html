@@ -20,9 +20,27 @@
       <p class="cover-dear">Dear, <span id="cover-guest-name" class="cover-guest">Tamu Undangan</span></p>
 
       <div id="envelope-trigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka Amplop Undangan">
-        <div class="envelope-flap"></div>
         <div class="envelope-body">
-          <div class="wax-seal">I &amp; Y</div>
+          <svg class="envelope-folds" viewBox="0 0 260 165" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,165 L108,82 Q130,66 152,82 L260,165 Z" fill="rgba(223, 204, 194, 0.42)"/>
+            <path d="M0,0 L108,82 L0,165 Z" fill="rgba(232, 215, 206, 0.25)"/>
+            <path d="M260,0 L152,82 L260,165 Z" fill="rgba(232, 215, 206, 0.25)"/>
+            <path d="M0,165 L112,80 Q130,68 148,80 L260,165" fill="none" stroke="rgba(198,147,75,0.28)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="envelope-flap">
+          <svg viewBox="0 0 260 98" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#EFE3DC"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,12 Q0,0 12,0 L248,0 Q260,0 260,12 L143,89 Q130,97 117,89 Z" fill="url(#flapGrad)" stroke="rgba(198,147,75,0.38)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="wax-seal">
+          <span>I &amp; Y</span>
         </div>
       </div>
 
@@ -140,36 +158,51 @@
     </div>
   </section>
 
-  <!-- 7. OUR LOVE STORY -->
-  <section id="kisah" class="floral-bg-section">
-    <div class="container center reveal">
-      <p class="script-sub-dark font-script">Our</p>
-      <h2 class="section-serif-title" style="margin-top: -0.5rem;">Love Story</h2>
-      <div class="story-photo">
-        <img src="assets/prewed-1.jpg" alt="Our Love Story" onerror="this.style.display='none'" />
-      </div>
-      <div class="story-block">
-        <h4>Awal Cerita</h4>
-        <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
-      </div>
-      <div class="story-block">
-        <h4>Lamaran</h4>
-        <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
-      </div>
-      <div class="story-block">
-        <h4>Pernikahan</h4>
-        <p>InsyaAllah pada Minggu, 03 Januari 2027 kami melaksanakan akad dan resepsi pernikahan untuk memulai keluarga yang sakinah, mawaddah, warahmah.</p>
-      </div>
-    </div>
-  </section>
+  <!-- TRANSISI LENGKUNG HALUS DARK -> LIGHT -->
+  <div class="wave-transition wave-dark-to-light" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path d="M0,25 C360,90 1080,0 1440,55 L1440,90 L0,90 Z"></path>
+    </svg>
+  </div>
 
-  <!-- 8. GALERI FOTO (GRID + SLIDER LIGHTBOX) -->
-  <section id="galeri" class="floral-bg-section">
-    <div class="container center reveal">
-      <h2 class="section-serif-title">Galeri Foto</h2>
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </div>
-  </section>
+  <!-- 7 & 8. OUR LOVE STORY + GALERI FOTO (SATU LATAR MENYATU HALUS) -->
+  <div class="light-flow-wrapper">
+    <section id="kisah" class="story-section">
+      <div class="container center reveal">
+        <p class="script-sub-dark font-script">Our</p>
+        <h2 class="section-serif-title" style="margin-top: -0.5rem;">Love Story</h2>
+        <div class="story-photo">
+          <img src="assets/prewed-1.jpg" alt="Our Love Story" onerror="this.style.display='none'" />
+        </div>
+        <div class="story-block">
+          <h4>Awal Cerita</h4>
+          <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
+        </div>
+        <div class="story-block">
+          <h4>Lamaran</h4>
+          <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
+        </div>
+        <div class="story-block">
+          <h4>Pernikahan</h4>
+          <p>InsyaAllah pada Minggu, 03 Januari 2027 kami melaksanakan akad dan resepsi pernikahan untuk memulai keluarga yang sakinah, mawaddah, warahmah.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="gallery-section">
+      <div class="container center reveal">
+        <h2 class="section-serif-title">Galeri Foto</h2>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TRANSISI LENGKUNG HALUS LIGHT -> DARK -->
+  <div class="wave-transition wave-light-to-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path d="M0,55 C360,0 1080,90 1440,25 L1440,90 L0,90 Z"></path>
+    </svg>
+  </div>
 
   <!-- 9. WEDDING GIFT (LATAR VELVET + KARTU ATM BCA & DANA) -->
   <section id="hadiah" class="velvet-section">
