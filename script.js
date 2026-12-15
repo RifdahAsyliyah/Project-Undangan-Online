@@ -200,8 +200,18 @@
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-copy');
       const text = document.getElementById(targetId).textContent.trim();
+      const markCopied = () => {
+        showToast('Copy Successfully!');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copy Successfully!'));
+        navigator.clipboard.writeText(text).then(markCopied);
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -209,7 +219,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('Copy Successfully!');
+        markCopied();
       }
     });
   });
@@ -284,4 +294,93 @@
     btn.textContent = 'Kirim';
     showToast('Terima kasih atas ucapan dan doanya!');
   });
+
+  // 9. Animasi Ketik / Shimmer Per Huruf (seperti referensi video)
+  function prepareTypeReveal(el) {
+    let charIndex = 0;
+    const totalLen = (el.textContent || '').trim().length || 1;
+    const stepMs = Math.min(22, Math.max(8, Math.floor(1350 / totalLen)));
+
+    function processNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.nodeValue;
+        if (!text) return document.createTextNode('');
+        const frag = document.createDocumentFragment();
+        const tokens = text.split(/(\s+)/);
+        tokens.forEach((token) => {
+          if (!token) return;
+          if (/^\s+$/.test(token)) {
+            frag.appendChild(document.createTextNode(token));
+          } else {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'tw-word';
+            for (const ch of token) {
+              const chSpan = document.createElement('span');
+              chSpan.className = 'tw-char';
+              // Tambahkan sedikit variasi acak agar munculnya puitis
+              const jitter = Math.round((Math.sin(charIndex * 1.9) + 1) * 75);
+              chSpan.style.setProperty('--d', `${charIndex * stepMs + jitter}ms`);
+              chSpan.textContent = ch;
+              wordSpan.appendChild(chSpan);
+              charIndex++;
+            }
+            frag.appendChild(wordSpan);
+          }
+        });
+        return frag;
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const clone = node.cloneNode(false);
+        Array.from(node.childNodes).forEach((child) => {
+          clone.appendChild(processNode(child));
+        });
+        return clone;
+      }
+      return node.cloneNode(true);
+    }
+
+    const children = Array.from(el.childNodes);
+    el.innerHTML = '';
+    children.forEach((child) => el.appendChild(processNode(child)));
+  }
+
+  const typeEls = document.querySelectorAll('.type-reveal');
+  typeEls.forEach((el) => prepareTypeReveal(el));
+
+  if ('IntersectionObserver' in window) {
+    const typeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-typed');
+          typeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    typeEls.forEach((el) => {
+      if (el.closest('#cover')) {
+        setTimeout(() => el.classList.add('is-typed'), 120);
+      } else {
+        typeObserver.observe(el);
+      }
+    });
+  } else {
+    typeEls.forEach((el) => el.classList.add('is-typed'));
+  }
+
+  // 10. Partikel Kilau Emas Halus (Floating Sparkles)
+  const sparklesLayer = document.getElementById('sparkles-layer');
+  if (sparklesLayer) {
+    const glyphs = ['✦', '•', '✧'];
+    for (let i = 0; i < 16; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle-dot';
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.left = `${(i * 6.3 + (i % 3) * 4) % 96}%`;
+      sp.style.top = `${10 + ((i * 17) % 82)}%`;
+      sp.style.fontSize = `${9 + (i % 4) * 3}px`;
+      sp.style.setProperty('--dur', `${7 + (i % 5) * 1.6}s`);
+      sp.style.setProperty('--delay', `${(i * 0.55) % 5}s`);
+      sparklesLayer.appendChild(sp);
+    }
+  }
+
 })();

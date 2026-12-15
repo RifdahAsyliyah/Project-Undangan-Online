@@ -156,6 +156,9 @@ body.locked { overflow: hidden; height: 100vh; }
 .hero-section { padding-top: 2.5rem; }
 
 .velvet-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -2px;
   padding: 4.5rem 0;
   color: #FFFFFF;
   background:
@@ -174,12 +177,12 @@ body.locked { overflow: hidden; height: 100vh; }
 /* Wave Dividers */
 .wave-transition {
   position: relative;
+  z-index: 2;
   width: 100%;
   height: 64px;
   line-height: 0;
   overflow: hidden;
-  margin-top: -1px;
-  margin-bottom: -1px;
+  margin-top: -2px;
 }
 
 .wave-transition svg {
@@ -197,6 +200,8 @@ body.locked { overflow: hidden; height: 100vh; }
 /* Unified Light Wrapper (Love Story + Galeri menyatu tanpa potongan) */
 .light-flow-wrapper {
   position: relative;
+  z-index: 3;
+  margin-top: -2px;
   background-color: var(--blush);
   overflow: hidden;
 }
@@ -493,3 +498,135 @@ body.locked { overflow: hidden; height: 100vh; }
   z-index: 150;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+/* === POLESAN ANIMASI & ORNAMEN BUNGA === */
+/* Floating Golden Sparkles */
+.sparkles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.sparkle-dot {
+  position: absolute;
+  color: rgba(226, 190, 132, 0.72);
+  text-shadow: 0 0 8px rgba(226, 190, 132, 0.65);
+  animation: sparkleDrift var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+  user-select: none;
+}
+
+@keyframes sparkleDrift {
+  0%   { transform: translateY(15px) scale(0.6) rotate(0deg); opacity: 0; }
+  25%  { opacity: 0.75; }
+  50%  { transform: translateY(-18px) scale(1.05) rotate(18deg); opacity: 0.9; }
+  75%  { opacity: 0.55; }
+  100% { transform: translateY(-42px) scale(0.7) rotate(36deg); opacity: 0; }
+}
+
+/* Typewriter / Shimmer Character Reveal */
+.tw-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tw-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(2.5px);
+  transform: translateY(4px);
+  transition: opacity 0.48s ease, filter 0.48s ease, transform 0.48s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.type-reveal.is-typed .tw-char {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Floral Corner Ornaments */
+.floral-deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+}
+
+.cover-floral-tl {
+  top: -12px;
+  left: -12px;
+  width: clamp(145px, 36vw, 215px);
+  animation: floralSway 7s ease-in-out infinite;
+}
+
+.cover-floral-br {
+  bottom: -12px;
+  right: -12px;
+  width: clamp(145px, 36vw, 215px);
+  transform: rotate(180deg);
+  animation: floralSwayFlip 7.5s ease-in-out infinite;
+}
+
+.arch-floral-tl {
+  top: -8px;
+  left: -8px;
+  width: 155px;
+  z-index: 3;
+  animation: floralSway 8s ease-in-out infinite;
+}
+
+.closing-envelope {
+  position: relative;
+}
+
+.closing-floral-br {
+  bottom: -6px;
+  right: -8px;
+  width: 145px;
+  transform: rotate(180deg);
+  z-index: 5;
+  animation: floralSwayFlip 8s ease-in-out infinite;
+}
+
+@keyframes floralSway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(2.2deg) scale(1.02); }
+}
+
+@keyframes floralSwayFlip {
+  0%, 100% { transform: rotate(180deg) scale(1); }
+  50%      { transform: rotate(182.2deg) scale(1.02); }
+}
+
+/* Wax Seal Subtle Aura Pulse */
+.wax-seal {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 0 0 4px rgba(68, 4, 20, 0.45), inset 0 0 0 5px rgba(226, 190, 132, 0.32); }
+  50%      { box-shadow: 0 8px 24px rgba(226, 190, 132, 0.42), inset 0 0 0 4px rgba(68, 4, 20, 0.45), inset 0 0 0 5px rgba(226, 190, 132, 0.65); }
+}
+
+/* Soft Zoom Reveal for Portraits & Photos */
+.oval-portrait, .feature-photo, .story-photo, .gallery-item {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.reveal:not(.visible) .oval-portrait,
+.reveal:not(.visible).feature-photo,
+.reveal:not(.visible) .story-photo {
+  transform: scale(0.95);
+}
+
+/* Copy Button Copied State */
+.btn-copy-mini.copied {
+  background: #1E8E3E;
+  color: #FFFFFF;
+}
