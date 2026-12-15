@@ -2,24 +2,7 @@
   // === KONFIGURASI GOOGLE SHEETS ===
   const GOOGLE_SCRIPT_URL = '';
 
-  // 0. Animasi Kelopak Bunga Jatuh Halus
-  const petalsLayer = document.getElementById('petals-layer');
-  if (petalsLayer) {
-    const colors = ['#E6B3B0', '#F2D0CD', '#C6934B', '#7A1636'];
-    for (let i = 0; i < 14; i++) {
-      const p = document.createElement('span');
-      p.className = 'petal';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (9 + Math.random() * 8) + 's';
-      p.style.animationDelay = (Math.random() * 8) + 's';
-      p.style.width = (10 + Math.random() * 7) + 'px';
-      p.style.height = (13 + Math.random() * 8) + 'px';
-      petalsLayer.appendChild(p);
-    }
-  }
-
-  // 1. Scroll Reveal Animation
+  // 1. Scroll Reveal
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -29,18 +12,17 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     reveals.forEach((el) => observer.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
   }
 
-  // 2. Baca parameter ?to=Nama+Tamu dari URL
+  // 2. Baca ?to=Nama+Tamu
   const params = new URLSearchParams(window.location.search);
   const guestParam = params.get('to');
   const guestNameEl = document.getElementById('cover-guest-name');
   const rsvpNameInput = document.getElementById('rsvp-name');
-
   if (guestParam && guestParam.trim() !== '') {
     const cleanName = guestParam.trim();
     guestNameEl.textContent = cleanName;
@@ -54,25 +36,24 @@
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
   }
 
-  // 3. Musik Latar (Langsung putar assets/musik.mp3 agar jalan di iPhone & Android)
+  // 3. Musik (Kompatibel iPhone & Android + Sync dengan Player Bar)
   let audioCtx = null;
   let musicInterval = null;
   let isPlaying = false;
   const bgAudio = document.getElementById('bg-audio');
   const musicBtn = document.getElementById('music-toggle');
+  const playerBtn = document.getElementById('player-play-btn');
+  const playerIcon = document.getElementById('player-icon');
+  const playerStatus = document.getElementById('player-status');
 
   const progression = [
     { bass: 130.81, chord: [261.63, 329.63, 392.00], melody: 659.25 },
     { bass: 98.00,  chord: [196.00, 246.94, 293.66], melody: 587.33 },
     { bass: 110.00, chord: [220.00, 261.63, 329.63], melody: 523.25 },
-    { bass: 82.41,  chord: [164.81, 196.00, 246.94], melody: 493.88 },
-    { bass: 87.31,  chord: [174.61, 220.00, 261.63], melody: 440.00 },
-    { bass: 65.41,  chord: [130.81, 196.00, 261.63], melody: 392.00 },
-    { bass: 87.31,  chord: [174.61, 220.00, 261.63], melody: 440.00 },
-    { bass: 98.00,  chord: [196.00, 246.94, 293.66], melody: 493.88 }
+    { bass: 82.41,  chord: [164.81, 196.00, 246.94], melody: 493.88 }
   ];
 
   function playTone(freq, vol, duration, type, delay) {
@@ -91,10 +72,11 @@
     osc.stop(start + duration + 0.05);
   }
 
-  function playBar(bar) {
-    playTone(bar.bass, 0.045, 2.2, 'triangle', 0);
-    bar.chord.forEach((n, idx) => playTone(n, 0.022, 1.8, 'sine', idx * 0.16));
-    playTone(bar.melody, 0.04, 1.5, 'sine', 0.35);
+  function updateMusicUI(playing) {
+    isPlaying = playing;
+    musicBtn.classList.toggle('playing', playing);
+    if (playerIcon) playerIcon.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+    if (playerStatus) playerStatus.textContent = playing ? 'Sedang diputar...' : 'Dijeda — klik untuk memutar';
   }
 
   function startSynth() {
@@ -103,13 +85,17 @@
       if (!audioCtx) audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       let step = 0;
+      const playBar = (bar) => {
+        playTone(bar.bass, 0.04, 2.0, 'triangle', 0);
+        bar.chord.forEach((n, i) => playTone(n, 0.02, 1.7, 'sine', i * 0.16));
+        playTone(bar.melody, 0.035, 1.5, 'sine', 0.35);
+      };
       playBar(progression[0]);
       musicInterval = setInterval(() => {
         step = (step + 1) % progression.length;
         playBar(progression[step]);
       }, 1900);
-      isPlaying = true;
-      musicBtn.classList.add('playing');
+      updateMusicUI(true);
     } catch (e) {}
   }
 
@@ -117,11 +103,9 @@
     if (isPlaying) return;
     const hasSrc = bgAudio.getAttribute('src') && bgAudio.getAttribute('src').trim() !== '';
     if (hasSrc) {
-      isPlaying = true;
-      musicBtn.classList.add('playing');
+      updateMusicUI(true);
       bgAudio.play().catch(() => {
-        isPlaying = false;
-        musicBtn.classList.remove('playing');
+        updateMusicUI(false);
         startSynth();
       });
     } else {
@@ -133,21 +117,32 @@
     clearInterval(musicInterval);
     musicInterval = null;
     if (!bgAudio.paused) bgAudio.pause();
-    isPlaying = false;
-    musicBtn.classList.remove('playing');
+    updateMusicUI(false);
   }
 
-  musicBtn.addEventListener('click', () => {
+  function toggleMusic() {
     if (isPlaying) { stopMusic(); showToast('Musik dijeda'); }
     else { startMusic(); showToast('Musik diputar'); }
-  });
+  }
 
-  // 4. Cover
+  musicBtn.addEventListener('click', toggleMusic);
+  if (playerBtn) playerBtn.addEventListener('click', toggleMusic);
+
+  // 4. Cover Buka Amplop Segel Lilin
   const cover = document.getElementById('cover');
-  document.getElementById('btn-open-invite').addEventListener('click', () => {
-    cover.classList.add('opened');
-    document.body.classList.remove('locked');
+  const envelopeTrigger = document.getElementById('envelope-trigger');
+  function openEnvelope() {
+    if (envelopeTrigger.classList.contains('opening')) return;
+    envelopeTrigger.classList.add('opening');
     startMusic();
+    setTimeout(() => {
+      cover.classList.add('opened');
+      document.body.classList.remove('locked');
+    }, 550);
+  }
+  envelopeTrigger.addEventListener('click', openEnvelope);
+  envelopeTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') openEnvelope();
   });
 
   // 5. Countdown
@@ -162,129 +157,65 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 6. Galeri Slider
-  let photos = [
-    { id: 1, title: 'Prewed', desc: 'assets/prewed-1.jpg', src: 'assets/prewed-1.jpg' },
-    { id: 2, title: 'Prewed', desc: 'assets/prewed-2.jpg', src: 'assets/prewed-2.jpg' },
-    { id: 3, title: 'Prewed', desc: 'assets/prewed-3.jpg', src: 'assets/prewed-3.jpg' },
-    { id: 4, title: 'Prewed', desc: 'assets/prewed-4.jpg', src: 'assets/prewed-4.jpg' }
+  // 6. Galeri & Lightbox
+  const photos = [
+    { src: 'assets/prewed-1.jpg', title: 'Prewed 1' },
+    { src: 'assets/prewed-2.jpg', title: 'Prewed 2' },
+    { src: 'assets/prewed-3.jpg', title: 'Prewed 3' },
+    { src: 'assets/prewed-4.jpg', title: 'Prewed 4' }
   ];
-  let currentSlide = 0;
-  let currentLightboxIdx = 0;
-  let autoSlideEnabled = true;
-  let autoSlideTimer = null;
-
-  const sliderTrack = document.getElementById('slider-track');
-  const sliderDots = document.getElementById('slider-dots');
-  const thumbStrip = document.getElementById('thumb-strip');
-  const btnAutoplay = document.getElementById('btn-autoplay');
+  const galleryGrid = document.getElementById('gallery-grid');
   const lightbox = document.getElementById('lightbox');
   const lbBody = document.getElementById('lightbox-body');
   const lbCaption = document.getElementById('lb-caption');
+  let currentIdx = 0;
 
-  function goToSlide(idx) {
-    currentSlide = (idx + photos.length) % photos.length;
-    sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-    Array.from(sliderDots.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-    Array.from(thumbStrip.children).forEach((t, i) => t.classList.toggle('active', i === currentSlide));
-  }
-
-  function resetAutoSlide() {
-    clearInterval(autoSlideTimer);
-    autoSlideTimer = null;
-    if (autoSlideEnabled) {
-      autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 4000);
-    }
-  }
-
-  function renderGallery() {
-    sliderTrack.innerHTML = '';
-    sliderDots.innerHTML = '';
-    thumbStrip.innerHTML = '';
-    thumbStrip.style.gridTemplateColumns = `repeat(${Math.min(photos.length, 6)}, 1fr)`;
-
-    photos.forEach((item, index) => {
-      const slide = document.createElement('div');
-      slide.className = 'slide-item';
-      if (item.src) {
-        slide.innerHTML = `
-          <img src="${item.src}" alt="${item.title}" />
-          <div class="slide-caption">
-            <span>${item.title}</span>
-            <span style="font-size:0.75rem; opacity:0.85;">Klik perbesar (${index + 1}/${photos.length})</span>
-          </div>
-        `;
-      } else {
-        slide.innerHTML = `
-          <div class="photo-placeholder">
-            <strong>${item.title}</strong>
-            <span>${item.desc}</span>
-          </div>
-          <div class="slide-caption">
-            <span>Slide ${index + 1} dari ${photos.length}</span>
-            <span style="font-size:0.75rem; opacity:0.85;">Klik perbesar</span>
-          </div>
-        `;
-      }
-      slide.addEventListener('click', () => openLightbox(index));
-      sliderTrack.appendChild(slide);
-
-      const dot = document.createElement('button');
-      dot.className = 'slider-dot' + (index === currentSlide ? ' active' : '');
-      dot.type = 'button';
-      dot.addEventListener('click', () => { goToSlide(index); resetAutoSlide(); });
-      sliderDots.appendChild(dot);
-
-      const thumb = document.createElement('button');
-      thumb.className = 'thumb-btn' + (index === currentSlide ? ' active' : '');
-      thumb.type = 'button';
-      thumb.innerHTML = item.src ? `<img src="${item.src}" alt="Thumb ${index + 1}" />` : `Foto ${index + 1}`;
-      thumb.addEventListener('click', () => { goToSlide(index); resetAutoSlide(); });
-      thumbStrip.appendChild(thumb);
-    });
-
-    goToSlide(0);
-    resetAutoSlide();
-  }
-
-  document.getElementById('slide-prev').addEventListener('click', () => { goToSlide(currentSlide - 1); resetAutoSlide(); });
-  document.getElementById('slide-next').addEventListener('click', () => { goToSlide(currentSlide + 1); resetAutoSlide(); });
-  btnAutoplay.addEventListener('click', () => {
-    autoSlideEnabled = !autoSlideEnabled;
-    btnAutoplay.textContent = autoSlideEnabled ? 'Jeda Auto-Slide' : 'Putar Auto-Slide';
-    resetAutoSlide();
+  photos.forEach((p, idx) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `<img src="${p.src}" alt="${p.title}" />`;
+    item.addEventListener('click', () => openLightbox(idx));
+    galleryGrid.appendChild(item);
   });
 
-  let touchStartX = 0;
-  const viewport = document.getElementById('slider-viewport');
-  viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  viewport.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 40) {
-      goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
-      resetAutoSlide();
-    }
-  }, { passive: true });
-
-  function openLightbox(index) {
-    currentLightboxIdx = index;
-    const item = photos[index];
-    lbBody.innerHTML = item.src
-      ? `<img src="${item.src}" alt="${item.title}" />`
-      : `<div class="photo-placeholder"><strong>${item.title}</strong><span>${item.desc}</span></div>`;
-    lbCaption.textContent = `${item.title} (${index + 1}/${photos.length})`;
+  function openLightbox(idx) {
+    currentIdx = (idx + photos.length) % photos.length;
+    lbBody.innerHTML = `<img src="${photos[currentIdx].src}" alt="${photos[currentIdx].title}" />`;
+    lbCaption.textContent = `${photos[currentIdx].title} (${currentIdx + 1}/${photos.length})`;
     lightbox.classList.add('active');
   }
 
-  document.getElementById('lb-prev').addEventListener('click', () => openLightbox((currentLightboxIdx - 1 + photos.length) % photos.length));
-  document.getElementById('lb-next').addEventListener('click', () => openLightbox((currentLightboxIdx + 1) % photos.length));
+  document.getElementById('lb-prev').addEventListener('click', () => openLightbox(currentIdx - 1));
+  document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIdx + 1));
   document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('active'));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
 
-  renderGallery();
+  // 7. Wedding Gift Toggle & Copy
+  const giftPanels = document.getElementById('gift-panels');
+  document.getElementById('btn-toggle-gift').addEventListener('click', () => {
+    giftPanels.classList.toggle('open');
+  });
 
-  // 7. Ucapan & RSVP
-  const STORAGE_KEY = 'icha_yuda_wishes_v1';
+  document.querySelectorAll('.btn-copy-mini').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy');
+      const text = document.getElementById(targetId).textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copy Successfully!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copy Successfully!');
+      }
+    });
+  });
+
+  // 8. RSVP & Counter Hadir / Tidak Hadir
+  const STORAGE_KEY = 'icha_yuda_wishes_arch_v1';
   let wishes = [
     { name: 'Keluarga Besar', status: 'Hadir', msg: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }
   ];
@@ -292,26 +223,28 @@
   const wishesList = document.getElementById('wishes-list');
   function renderWishes() {
     wishesList.innerHTML = '';
+    let hadir = 0;
+    let tidak = 0;
     wishes.forEach((w) => {
+      if (w.status === 'Hadir') hadir++;
+      else tidak++;
       const div = document.createElement('div');
       div.className = 'wish-item';
-      const header = document.createElement('div');
-      header.className = 'wish-header';
-      const nameSpan = document.createElement('span');
-      nameSpan.className = 'wish-name';
-      nameSpan.textContent = w.name;
-      const badge = document.createElement('span');
-      badge.className = 'wish-badge';
-      badge.textContent = w.status;
-      header.appendChild(nameSpan);
-      header.appendChild(badge);
-      const msgP = document.createElement('p');
-      msgP.style.fontSize = '0.86rem';
-      msgP.textContent = w.msg;
-      div.appendChild(header);
-      div.appendChild(msgP);
+      div.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-name"></span>
+          <span class="wish-badge"></span>
+        </div>
+        <p style="font-size:0.84rem;"></p>
+      `;
+      div.querySelector('.wish-name').textContent = w.name;
+      div.querySelector('.wish-badge').textContent = w.status;
+      div.querySelector('p').textContent = w.msg;
       wishesList.appendChild(div);
     });
+    document.getElementById('comment-count').textContent = `${wishes.length} Comments`;
+    document.getElementById('count-hadir').textContent = hadir;
+    document.getElementById('count-tidak').textContent = tidak;
   }
 
   async function loadWishes() {
@@ -333,71 +266,22 @@
 
   document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const submitBtn = document.getElementById('rsvp-submit');
+    const btn = document.getElementById('rsvp-submit');
     const name = document.getElementById('rsvp-name').value.trim();
     const status = document.getElementById('rsvp-status').value;
     const msg = document.getElementById('rsvp-msg').value.trim();
     if (!name || !msg) return;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Mengirim...';
-
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
     if (GOOGLE_SCRIPT_URL) {
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ name, status, msg }) });
-      } catch (err) {}
+      try { await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ name, status, msg }) }); } catch (err) {}
     }
-
     wishes.unshift({ name, status, msg });
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch (err) {}
     renderWishes();
     document.getElementById('rsvp-msg').value = '';
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Kirim Ucapan';
+    btn.disabled = false;
+    btn.textContent = 'Kirim';
     showToast('Terima kasih atas ucapan dan doanya!');
-  });
-
-  // 8. Salin Rekening
-  function copyText(text, successMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-    } else {
-      fallbackCopy(text, successMsg);
-    }
-  }
-
-  function fallbackCopy(text, successMsg) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast(successMsg); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  document.getElementById('btn-copy-rek').addEventListener('click', () => {
-    copyText(document.getElementById('rek-number').textContent.trim(), 'Nomor rekening disalin');
-  });
-
-  // 9. Simpan Tanggal (.ics)
-  document.getElementById('btn-save-cal').addEventListener('click', () => {
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'BEGIN:VEVENT',
-      'DTSTART:20270103T003000Z',
-      'DTEND:20270103T150000Z',
-      'SUMMARY:Pernikahan Icha & Yuda',
-      'LOCATION:Gedung Diponegoro',
-      'DESCRIPTION:Akad & Resepsi Pernikahan Icha & Yuda',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'pernikahan-icha-yuda.ics';
-    a.click();
-    showToast('File kalender (.ics) diunduh');
   });
 })();

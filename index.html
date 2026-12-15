@@ -10,296 +10,233 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
-  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
 
-  <!-- 1. COVER AMPLOP (DEEP BURGUNDY) -->
+  <!-- 1. COVER AMPLOP SEGEL LILIN (WAX SEAL) -->
   <div id="cover" class="cover">
-    <div class="cover-frame">
-      <svg class="cover-corner cover-tl" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M2 24V6C2 3.8 3.8 2 6 2H24" stroke="#E2BE84" stroke-width="1.3"/>
-        <circle cx="10" cy="10" r="3" fill="#E6B3B0" fill-opacity="0.7"/>
-      </svg>
-      <svg class="cover-corner cover-br" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M2 24V6C2 3.8 3.8 2 6 2H24" stroke="#E2BE84" stroke-width="1.3"/>
-        <circle cx="10" cy="10" r="3" fill="#E6B3B0" fill-opacity="0.7"/>
-      </svg>
-      <div class="cover-ornament" aria-hidden="true">
-        <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
-          <path d="M4 12H26M46 12H68" stroke="#E2BE84" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M36 4L41 12L36 20L31 12L36 4Z" stroke="#E2BE84" stroke-width="1.2" fill="rgba(226,190,132,0.2)"/>
-        </svg>
-      </div>
-      <p class="cover-subtitle">The Wedding Of</p>
+    <div class="cover-bg"></div>
+    <div class="cover-content">
+      <p class="cover-subtitle">WE'RE GETTING MARRIED</p>
       <h1 class="cover-names font-script">Icha &amp; Yuda</h1>
-      <p class="cover-date">Minggu, 03 . 01 . 2027</p>
+      <p class="cover-dear">Dear, <span id="cover-guest-name" class="cover-guest">Tamu Undangan</span></p>
 
-      <div class="guest-box">
-        <p class="guest-label">Kepada Yth. Bapak / Ibu / Saudara(i):</p>
-        <p id="cover-guest-name" class="guest-name">Tamu Undangan</p>
+      <div id="envelope-trigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka Amplop Undangan">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="wax-seal">I &amp; Y</div>
+        </div>
       </div>
 
-      <button id="btn-open-invite" class="btn-open" type="button">
-        <span>Buka Undangan</span>
-      </button>
-
-      <p class="cover-note">Mohon maaf bila ada kesalahan pada penulisan nama / gelar</p>
+      <p class="click-hint">CLICK ENVELOPE TO OPEN</p>
     </div>
   </div>
 
-  <!-- NAVIGATION -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <span class="brand font-script">Icha &amp; Yuda</span>
-      <nav class="nav-links">
-        <a href="#mempelai">Mempelai</a>
-        <a href="#acara">Acara</a>
-        <a href="#kisah">Kisah</a>
-        <a href="#galeri">Galeri</a>
-        <a href="#rsvp">Ucapan</a>
-        <a href="#hadiah">Hadiah</a>
-      </nav>
+  <!-- 2. HERO ARCH OVAL + GUNUNG BUNGA + PLAYER BAR -->
+  <section class="dark-section hero-section">
+    <div class="arch-card hero-arch reveal">
+      <div class="arch-bg"></div>
+      <div class="arch-inner">
+        <p class="mini-label">The Wedding Of</p>
+        <h2 class="script-title font-script">Icha &amp; Yuda</h2>
+        <p class="arch-date">03 . 01 . 2027</p>
+        <a href="#save-date" class="btn-pill-dark">Save The Date</a>
+      </div>
     </div>
-  </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <svg class="floral-corner floral-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-      <path d="M18 168C44 114 92 78 164 62" stroke="#C6934B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65"/>
-      <path d="M72 22C102 44 124 72 138 108" stroke="#7A1636" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45"/>
-      <ellipse cx="108" cy="54" rx="18" ry="8" transform="rotate(-28 108 54)" fill="#C6934B" fill-opacity="0.35"/>
-      <ellipse cx="64" cy="112" rx="18" ry="8" transform="rotate(42 64 112)" fill="#C6934B" fill-opacity="0.35"/>
-      <ellipse cx="138" cy="84" rx="15" ry="7" transform="rotate(14 138 84)" fill="#7A1636" fill-opacity="0.28"/>
-      <g transform="translate(48 48)">
-        <circle cx="0" cy="0" r="28" fill="#5E0B26"/>
-        <circle cx="-8" cy="-6" r="18" fill="#7A1636"/>
-        <circle cx="8" cy="6" r="16" fill="#8E1D41"/>
-        <circle cx="0" cy="0" r="9" fill="#E2BE84" fill-opacity="0.7"/>
-      </g>
-      <g transform="translate(104 34)">
-        <circle cx="0" cy="0" r="20" fill="#E6B3B0"/>
-        <circle cx="-5" cy="-4" r="12" fill="#F4D4D1"/>
-        <circle cx="4" cy="4" r="7" fill="#C6934B" fill-opacity="0.55"/>
-      </g>
-      <g transform="translate(36 108)">
-        <circle cx="0" cy="0" r="19" fill="#E6B3B0"/>
-        <circle cx="4" cy="-4" r="11" fill="#F4D4D1"/>
-        <circle cx="-3" cy="3" r="6" fill="#C6934B" fill-opacity="0.55"/>
-      </g>
-    </svg>
-    <svg class="floral-corner floral-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-      <path d="M18 168C44 114 92 78 164 62" stroke="#C6934B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.65"/>
-      <path d="M72 22C102 44 124 72 138 108" stroke="#7A1636" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45"/>
-      <ellipse cx="108" cy="54" rx="18" ry="8" transform="rotate(-28 108 54)" fill="#C6934B" fill-opacity="0.35"/>
-      <ellipse cx="64" cy="112" rx="18" ry="8" transform="rotate(42 64 112)" fill="#C6934B" fill-opacity="0.35"/>
-      <ellipse cx="138" cy="84" rx="15" ry="7" transform="rotate(14 138 84)" fill="#7A1636" fill-opacity="0.28"/>
-      <g transform="translate(48 48)">
-        <circle cx="0" cy="0" r="28" fill="#5E0B26"/>
-        <circle cx="-8" cy="-6" r="18" fill="#7A1636"/>
-        <circle cx="8" cy="6" r="16" fill="#8E1D41"/>
-        <circle cx="0" cy="0" r="9" fill="#E2BE84" fill-opacity="0.7"/>
-      </g>
-      <g transform="translate(104 34)">
-        <circle cx="0" cy="0" r="20" fill="#E6B3B0"/>
-        <circle cx="-5" cy="-4" r="12" fill="#F4D4D1"/>
-        <circle cx="4" cy="4" r="7" fill="#C6934B" fill-opacity="0.55"/>
-      </g>
-      <g transform="translate(36 108)">
-        <circle cx="0" cy="0" r="19" fill="#E6B3B0"/>
-        <circle cx="4" cy="-4" r="11" fill="#F4D4D1"/>
-        <circle cx="-3" cy="3" r="6" fill="#C6934B" fill-opacity="0.55"/>
-      </g>
-    </svg>
-
-    <div class="container reveal">
-      <p class="section-tag">Save The Date</p>
-      <div class="hero-names">
-        ICHA
-        <span class="hero-and">and</span>
-        YUDA
-      </div>
-      <p class="hero-lead">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.</p>
-      <div class="date-pill">
-        <span>MINGGU</span>
-        <strong>03</strong>
-        <span>JANUARI 2027</span>
-      </div>
-
-      <div id="countdown" class="countdown" aria-label="Hitung mundur acara">
-        <div class="cd-box"><div id="cd-days" class="cd-num">0</div><div class="cd-label">Hari</div></div>
-        <div class="cd-box"><div id="cd-hours" class="cd-num">0</div><div class="cd-label">Jam</div></div>
-        <div class="cd-box"><div id="cd-mins" class="cd-num">0</div><div class="cd-label">Menit</div></div>
-        <div class="cd-box"><div id="cd-secs" class="cd-num">0</div><div class="cd-label">Detik</div></div>
+    <!-- Bar Pemutar Lagu (ala Video 2) -->
+    <div class="player-bar reveal">
+      <button id="player-play-btn" class="player-btn" type="button" aria-label="Putar atau jeda lagu">
+        <span id="player-icon">&#9654;</span>
+      </button>
+      <div class="player-info">
+        <span class="player-title">Wedding Song — Icha &amp; Yuda</span>
+        <span id="player-status" class="player-sub">Klik untuk memutar / menjeda lagu</span>
       </div>
     </div>
   </section>
 
-  <!-- QUOTE -->
-  <section class="reveal">
+  <!-- 3. ALWAYS YOU (QS. AR-RUM: 21 + FOTO PREWED) -->
+  <section class="dark-section">
     <div class="container">
-      <div class="card quote-card">
-        <p class="bismillah">Bismillahirrahmanirrahim</p>
-        <p>“Dan di antara bukti-bukti kekuasaan Allah diciptakan-Nya untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tentram di sampingnya, dan dijadikan-Nya kasih sayang di antara kamu. Sesungguhnya yang demikian menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berfikir.”</p>
-        <p class="quote-ref">(Q.S. Ar-Rum : 21)</p>
+      <div class="arch-top-box reveal">
+        <p class="script-sub font-script">Always You</p>
+        <p class="ayat-text">
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+        </p>
+        <p class="ayat-ref">(Q.S. Ar-Rum : 21)</p>
+      </div>
+      <div class="feature-photo reveal">
+        <img src="assets/prewed-2.jpg" alt="Icha dan Yuda" onerror="this.style.display='none'" />
       </div>
     </div>
   </section>
 
-  <!-- MEMPELAI -->
-  <section id="mempelai" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
-        <h2 class="section-title">Mempelai</h2>
-        <div class="divider"><span>&#10047;</span></div>
-        <p class="section-intro">
-          Maha suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.<br />
-          Ya Allah, perkenankanlah kami menikahkan putra-putri kami:
-        </p>
-      </div>
-
-      <div class="card couple-card">
-        <div class="couple-grid">
-          <div class="person-box">
-            <div class="monogram">I</div>
-            <h3 class="person-name font-script">Annisa</h3>
-            <p class="person-parents">Putri kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
-          </div>
-          <div class="couple-amp font-serif">&amp;</div>
-          <div class="person-box">
-            <div class="monogram">Y</div>
-            <h3 class="person-name font-script">Yuda Setiawan Surbakti</h3>
-            <p class="person-parents">Putra kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
-          </div>
-        </div>
-        <p class="couple-prayer">
-          Untuk mengikuti sunnah Rosul-Mu dalam rangka membentuk keluarga yang sakinah, mawaddah, warahmah.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACARA & LOKASI -->
-  <section id="acara" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Rangkaian Acara</p>
-        <h2 class="section-title">Waktu &amp; Tempat</h2>
-        <div class="divider"><span>&#10047;</span></div>
-        <p class="section-intro">
-          Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan acara Akad &amp; Resepsi pernikahan putra-putri kami, yang Insya Allah akan diselenggarakan pada:
-        </p>
-      </div>
-
-      <div class="events-grid">
-        <div class="card event-card">
-          <span class="event-badge">01</span>
-          <h3 class="event-title">Akad Nikah</h3>
-          <p class="event-meta"><strong>Minggu, 03 Januari 2027</strong></p>
-          <p class="event-meta">Pukul 07.30 WIB — Selesai</p>
-          <p class="event-place">Kediaman Mempelai Wanita</p>
-        </div>
-
-        <div class="card event-card">
-          <span class="event-badge">02</span>
-          <h3 class="event-title">Resepsi Nikah</h3>
-          <p class="event-meta"><strong>Minggu, 03 Januari 2027</strong></p>
-          <p class="event-meta">Pukul 19.30 WIB — Selesai</p>
-          <p class="event-place">Gedung Diponegoro</p>
-        </div>
-      </div>
-
-      <p class="closing-invite">
-        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu kepada kedua mempelai.
+  <!-- 4. KEDUA MEMPELAI (LATAR VELVET BURGUNDY MEWAH) -->
+  <section id="mempelai" class="velvet-section">
+    <div class="container center reveal">
+      <p class="bismillah-gold font-serif">Bismillahirrahmanirrahim</p>
+      <h2 class="section-gold-title font-serif">Kedua Mempelai</h2>
+      <p class="velvet-desc">
+        Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir pada pernikahan:
       </p>
 
-      <div style="text-align: center; margin-top: 1.5rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-        <a class="btn btn-primary" href="https://maps.app.goo.gl/MycwkMQon8X9oAmv5" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
-        <button id="btn-save-cal" class="btn btn-outline" type="button">Simpan Tanggal (.ics)</button>
+      <div class="oval-portrait velvet-frame">
+        <img src="assets/icha.jpg" alt="Annisa S.Pd" onerror="this.style.display='none'" />
+        <span class="portrait-fallback font-script">I</span>
+      </div>
+      <h3 class="bride-groom-gold font-script">Annisa S.Pd</h3>
+      <p class="velvet-parents">Putri Kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
+
+      <p class="amp-sep font-serif">&amp;</p>
+
+      <div class="oval-portrait velvet-frame">
+        <img src="assets/yuda.jpg" alt="Yuda Setiawan Surbakti, S.M" onerror="this.style.display='none'" />
+        <span class="portrait-fallback font-script">Y</span>
+      </div>
+      <h3 class="bride-groom-gold font-script">Yuda Setiawan Surbakti, S.M</h3>
+      <p class="velvet-parents">Putra Kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
+    </div>
+  </section>
+
+  <!-- 5. SAVE THE DATE + COUNTDOWN -->
+  <section id="save-date" class="dark-section center">
+    <div class="container reveal">
+      <h2 class="script-white font-script">Save The Date</h2>
+      <p class="dark-desc">
+        Dan Kami bersyukur, dipertemukan Allah di waktu terbaik. Kini kami menanti hari istimewa kami.
+      </p>
+      <div class="countdown">
+        <div class="cd-box"><span id="cd-days" class="cd-num">0</span><span class="cd-lbl">Hari</span></div>
+        <div class="cd-box"><span id="cd-hours" class="cd-num">0</span><span class="cd-lbl">Jam</span></div>
+        <div class="cd-box"><span id="cd-mins" class="cd-num">0</span><span class="cd-lbl">Menit</span></div>
+        <div class="cd-box"><span id="cd-secs" class="cd-num">0</span><span class="cd-lbl">Detik</span></div>
       </div>
     </div>
   </section>
 
-  <!-- KISAH CINTA -->
-  <section id="kisah" class="reveal">
+  <!-- 6. AKAD NIKAH & RESEPSI (KARTU OVAL ARCH GUNUNG BUNGA) -->
+  <section id="acara" class="dark-section">
     <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Perjalanan Kami</p>
-        <h2 class="section-title">Kisah Singkat</h2>
-        <div class="divider"><span>&#10047;</span></div>
+      <div class="arch-card event-arch reveal">
+        <div class="arch-bg"></div>
+        <div class="arch-inner">
+          <h3 class="event-heading font-serif">Akad Nikah</h3>
+          <p class="event-date">JUMAT, 01 JANUARI 2027</p>
+          <p class="event-time">07:30 WIB – SELESAI</p>
+          <p class="event-loc"><strong>KEDIAMAN MEMPELAI WANITA</strong></p>
+          <a class="btn-gold" href="https://maps.app.goo.gl/bPihXMjCWF1rtfxPA" target="_blank" rel="noopener noreferrer">LIHAT LOKASI</a>
+        </div>
       </div>
 
-      <div class="timeline">
-        <div class="card story-card">
-          <span class="story-step">Awal Pertemuan</span>
-          <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
-        </div>
-        <div class="card story-card">
-          <span class="story-step">Komitmen &amp; Lamaran</span>
-          <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
-        </div>
-        <div class="card story-card">
-          <span class="story-step">Menuju Pelaminan — 03 Januari 2027</span>
-          <p>InsyaAllah di hari yang penuh berkah ini kami memulai babak baru sebagai suami istri dalam keluarga yang sakinah, mawaddah, warahmah.</p>
+      <div class="arch-card event-arch reveal" style="margin-top: 2rem;">
+        <div class="arch-bg"></div>
+        <div class="arch-inner">
+          <h3 class="event-heading font-serif">Resepsi</h3>
+          <p class="event-date">MINGGU, 03 JANUARI 2027</p>
+          <p class="event-time">19:30 WIB – SELESAI</p>
+          <p class="event-loc"><strong>GEDUNG DIPONEGORO</strong></p>
+          <a class="btn-gold" href="https://maps.app.goo.gl/MycwkMQon8X9oAmv5" target="_blank" rel="noopener noreferrer">LIHAT LOKASI</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- GALERI FOTO PREWED (SLIDER) -->
-  <section id="galeri" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Momen Bahagia</p>
-        <h2 class="section-title">Galeri Foto Prewed</h2>
-        <div class="divider"><span>&#10047;</span></div>
-        <p class="section-intro">Potret kebersamaan kami sebelum melangkah ke hari bahagia.</p>
+  <!-- 7. OUR LOVE STORY -->
+  <section id="kisah" class="floral-bg-section">
+    <div class="container center reveal">
+      <p class="script-sub-dark font-script">Our</p>
+      <h2 class="section-serif-title" style="margin-top: -0.5rem;">Love Story</h2>
+      <div class="story-photo">
+        <img src="assets/prewed-1.jpg" alt="Our Love Story" onerror="this.style.display='none'" />
       </div>
-
-      <div class="slider-shell">
-        <button id="slide-prev" class="slider-arrow slider-prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
-        <div id="slider-viewport" class="slider-viewport">
-          <div id="slider-track" class="slider-track"></div>
-        </div>
-        <button id="slide-next" class="slider-arrow slider-next" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+      <div class="story-block">
+        <h4>Awal Cerita</h4>
+        <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
       </div>
-
-      <div class="slider-controls">
-        <div id="slider-dots" class="slider-dots"></div>
-        <button id="btn-autoplay" class="btn btn-outline" type="button" style="padding: 0.4rem 0.95rem; font-size: 0.78rem;">Jeda Auto-Slide</button>
+      <div class="story-block">
+        <h4>Lamaran</h4>
+        <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
       </div>
-
-      <div id="thumb-strip" class="thumb-strip"></div>
+      <div class="story-block">
+        <h4>Pernikahan</h4>
+        <p>InsyaAllah pada Minggu, 03 Januari 2027 kami melaksanakan akad dan resepsi pernikahan untuk memulai keluarga yang sakinah, mawaddah, warahmah.</p>
+      </div>
     </div>
   </section>
 
-  <!-- RSVP & UCAPAN -->
-  <section id="rsvp" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Doa &amp; Konfirmasi</p>
-        <h2 class="section-title">Ucapan &amp; RSVP</h2>
-        <div class="divider"><span>&#10047;</span></div>
-        <p class="section-intro">Kirimkan doa terbaik serta konfirmasi kehadiran Anda untuk kami.</p>
-      </div>
+  <!-- 8. GALERI FOTO (GRID + SLIDER LIGHTBOX) -->
+  <section id="galeri" class="floral-bg-section">
+    <div class="container center reveal">
+      <h2 class="section-serif-title">Galeri Foto</h2>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </section>
 
-      <div class="card">
-        <form id="rsvp-form">
-          <div class="form-group">
-            <label for="rsvp-name">Nama Tamu</label>
-            <input id="rsvp-name" class="form-control" type="text" placeholder="Tulis nama Anda" required />
+  <!-- 9. WEDDING GIFT (LATAR VELVET + KARTU ATM BCA & DANA) -->
+  <section id="hadiah" class="velvet-section">
+    <div class="container reveal">
+      <div class="gift-card-shell">
+        <h2 class="section-serif-title">Wedding Gift</h2>
+        <p class="section-desc">
+          Bagi Bapak/Ibu/Saudara(i) yang ingin mengirimkan hadiah pernikahan dapat melalui virtual account atau e-wallet di bawah ini:
+        </p>
+        <button id="btn-toggle-gift" class="btn-gold" type="button">KLIK DISINI</button>
+
+        <div id="gift-panels" class="gift-panels">
+          <div class="atm-card">
+            <div class="atm-top">
+              <span class="atm-chip"></span>
+              <strong class="atm-bank">BCA</strong>
+            </div>
+            <p class="atm-num" id="rek-bca">1234567890</p>
+            <div class="atm-bottom">
+              <span>ANNISA</span>
+              <button class="btn-copy-mini" data-copy="rek-bca" type="button">Copy</button>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="rsvp-status">Konfirmasi Kehadiran</label>
-            <select id="rsvp-status" class="form-control">
-              <option value="Hadir">InsyaAllah Hadir</option>
-              <option value="Tidak Hadir">Berhalangan Hadir</option>
-            </select>
+
+          <div class="atm-card">
+            <div class="atm-top">
+              <span class="atm-chip"></span>
+              <strong class="atm-bank">DANA</strong>
+            </div>
+            <p class="atm-num" id="rek-dana">081234567890</p>
+            <div class="atm-bottom">
+              <span>YUDA SETIAWAN SURBAKTI</span>
+              <button class="btn-copy-mini" data-copy="rek-dana" type="button">Copy</button>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="rsvp-msg">Ucapan &amp; Doa</label>
-            <textarea id="rsvp-msg" class="form-control" rows="3" placeholder="Tulis doa terbaik untuk kedua mempelai..." required></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. UCAPKAN SESUATU (COUNTER HADIR/TIDAK HADIR + RSVP) -->
+  <section id="rsvp" class="dark-section">
+    <div class="container reveal">
+      <div class="rsvp-shell">
+        <h2 class="section-serif-title">Ucapkan Sesuatu</h2>
+        <p class="section-desc">Berikan ucapan harapan dan do'a kepada kedua mempelai</p>
+
+        <p id="comment-count" class="comment-count">1 Comments</p>
+        <div class="counter-grid">
+          <div class="counter-box count-yes">
+            <strong id="count-hadir">1</strong>
+            <span>Hadir</span>
           </div>
-          <button id="rsvp-submit" class="btn btn-primary" type="submit" style="width: 100%;">Kirim Ucapan</button>
+          <div class="counter-box count-no">
+            <strong id="count-tidak">0</strong>
+            <span>Tidak Hadir</span>
+          </div>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form">
+          <input id="rsvp-name" type="text" placeholder="Nama" required />
+          <textarea id="rsvp-msg" rows="3" placeholder="Ucapan" required></textarea>
+          <select id="rsvp-status">
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <button id="rsvp-submit" class="btn-gold" type="submit" style="width: 100%;">Kirim</button>
         </form>
 
         <div id="wishes-list" class="wishes-list"></div>
@@ -307,70 +244,53 @@
     </div>
   </section>
 
-  <!-- AMPLOP DIGITAL -->
-  <section id="hadiah" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-tag">Tanda Kasih</p>
-        <h2 class="section-title">Amplop Digital</h2>
-        <div class="divider"><span>&#10047;</span></div>
+  <!-- 11. PENUTUP AMPLOP TERBUKA & TURUT MENGUNDANG -->
+  <section class="dark-section closing-section">
+    <div class="container center reveal">
+      <div class="closing-envelope">
+        <div class="closing-card">
+          <div class="oval-portrait" style="width: 150px; height: 195px; margin-top: 0;">
+            <img src="assets/prewed-1.jpg" alt="Icha &amp; Yuda" onerror="this.style.display='none'" />
+          </div>
+          <p class="closing-text">
+            Menjadi sebuah kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu. Atas kehadiran dan do'a restunya, kami mengucapkan terima kasih.
+          </p>
+          <p class="turut-text">
+            <strong>Turut Mengundang:</strong><br />
+            Jayadi &amp; Nurmawan sekeluarga<br />
+            Darius Surbakti (Alm) &amp; Juliana Br Sembiring sekeluarga
+          </p>
+          <p class="closing-label">Sampai jumpa di hari pernikahan kami,</p>
+          <h2 class="script-title font-script" style="color: var(--gold-soft); margin-top: 0.25rem;">Icha &amp; Yuda</h2>
+        </div>
       </div>
-
-      <div class="card gift-box">
-        <p style="font-size: 0.9rem; color: var(--muted); max-width: 480px;">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika ingin mengirimkan tanda kasih secara digital:
-        </p>
-        <p style="font-weight: 600;">Bank BCA — a.n. Annisa / Yuda Setiawan</p>
-        <p id="rek-number" class="rek-num">1234567890</p>
-        <button id="btn-copy-rek" class="btn btn-outline" type="button">Salin No. Rekening</button>
-      </div>
-
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <p style="font-size: 0.84rem; opacity: 0.92; margin-bottom: 1rem;">
-        <strong>Turut Mengundang:</strong><br />
-        Jayadi &amp; Nurmawan sekeluarga
-        <br />
-        Darius Surbakti (Alm) &amp; Juliana Br Sembiring sekeluarga
-      </p>
-      <p>Atas kehadiran dan do'a restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
-      <p style="margin-top: 0.5rem;">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
-      <span class="font-script">Icha &amp; Yuda</span>
-    </div>
-  </footer>
-
-  <!-- LIGHTBOX MODAL -->
-  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Preview foto prewed">
+  <!-- LIGHTBOX SLIDER -->
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Galeri Foto">
     <div class="modal-content">
       <div id="lightbox-body" class="modal-body"></div>
       <div class="modal-footer">
-        <button id="lb-prev" class="btn btn-outline" type="button">&larr; Sebelumnya</button>
-        <span id="lb-caption" style="font-size: 0.85rem; color: var(--muted);"></span>
-        <div style="display: flex; gap: 0.5rem;">
-          <button id="lb-next" class="btn btn-outline" type="button">Berikutnya &rarr;</button>
-          <button id="lb-close" class="btn btn-primary" type="button">Tutup</button>
+        <button id="lb-prev" class="btn-gold" type="button">&larr;</button>
+        <span id="lb-caption" style="font-size: 0.84rem;"></span>
+        <div style="display:flex; gap:0.5rem;">
+          <button id="lb-next" class="btn-gold" type="button">&rarr;</button>
+          <button id="lb-close" class="btn-pill-dark" type="button">Tutup</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- AUDIO & FLOATING MUSIC PLAYER -->
+  <!-- AUDIO & FLOATING MUSIC BUTTON -->
   <audio id="bg-audio" src="assets/musik.mp3" loop preload="auto"></audio>
-
-  <div class="music-dock">
-    <span id="music-track-name" class="music-title">Lagu</span>
-    <button id="music-toggle" class="music-fab" type="button" title="Putar / Jeda Musik" aria-label="Putar atau jeda musik">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-    </button>
-  </div>
+  <button id="music-toggle" class="music-fab" type="button" aria-label="Putar atau jeda musik">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
 
   <div id="toast" class="toast"></div>
 
