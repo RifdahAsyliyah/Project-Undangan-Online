@@ -1,6 +1,7 @@
-// Tempel kode ini di Google Sheets -> Extensions -> Apps Script
+// Tempel kode ini di Google Sheet "Base Daftar Tamu & RSVP" -> Extensions -> Apps Script
 function doGet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('RSVP & Ucapan') || ss.getActiveSheet();
   const rows = sheet.getDataRange().getValues();
   const data = rows.slice(1).map(r => ({
     name: r[1],
@@ -13,7 +14,8 @@ function doGet() {
 }
 
 function doPost(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('RSVP & Ucapan') || ss.getActiveSheet();
   const body = JSON.parse(e.postData.contents);
   sheet.appendRow([new Date(), body.name, body.status, body.msg]);
   return ContentService

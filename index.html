@@ -14,6 +14,12 @@
   <!-- 1. COVER AMPLOP (DEEP BURGUNDY) -->
   <div id="cover" class="cover">
     <div class="cover-frame">
+      <div class="cover-ornament" aria-hidden="true">
+        <svg width="72" height="24" viewBox="0 0 72 24" fill="none">
+          <path d="M4 12H26M46 12H68" stroke="#E2BE84" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M36 4L41 12L36 20L31 12L36 4Z" stroke="#E2BE84" stroke-width="1.2" fill="rgba(226,190,132,0.2)"/>
+        </svg>
+      </div>
       <p class="cover-subtitle">The Wedding Of</p>
       <h1 class="cover-names font-script">Icha &amp; Yuda</h1>
       <p class="cover-date">Minggu, 03 . 01 . 2027</p>
@@ -38,6 +44,7 @@
       <nav class="nav-links">
         <a href="#mempelai">Mempelai</a>
         <a href="#acara">Acara</a>
+        <a href="#kisah">Kisah</a>
         <a href="#galeri">Galeri</a>
         <a href="#rsvp">Ucapan</a>
         <a href="#hadiah">Hadiah</a>
@@ -47,26 +54,33 @@
 
   <!-- HERO -->
   <section class="hero">
-    <svg class="floral-corner floral-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-      <circle cx="28" cy="28" r="18" fill="#5E0B26"/>
-      <circle cx="52" cy="22" r="13" fill="#E6B3B0"/>
-      <circle cx="22" cy="52" r="13" fill="#E6B3B0"/>
-      <path d="M12 72C26 52 48 44 74 44" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
+    <svg class="floral-corner floral-tl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="38" cy="38" r="26" fill="#5E0B26"/>
+      <circle cx="42" cy="40" r="14" fill="#7A1636"/>
+      <circle cx="78" cy="28" r="18" fill="#E6B3B0"/>
+      <circle cx="28" cy="78" r="18" fill="#E6B3B0"/>
+      <circle cx="68" cy="64" r="12" fill="#C6934B" fill-opacity="0.6"/>
+      <path d="M18 112C38 80 70 64 114 60" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M56 22C84 30 102 48 116 74" stroke="#5E0B26" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
     </svg>
-    <svg class="floral-corner floral-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-      <circle cx="28" cy="28" r="18" fill="#5E0B26"/>
-      <circle cx="52" cy="22" r="13" fill="#E6B3B0"/>
-      <circle cx="22" cy="52" r="13" fill="#E6B3B0"/>
-      <path d="M12 72C26 52 48 44 74 44" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
+    <svg class="floral-corner floral-br" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="38" cy="38" r="26" fill="#5E0B26"/>
+      <circle cx="42" cy="40" r="14" fill="#7A1636"/>
+      <circle cx="78" cy="28" r="18" fill="#E6B3B0"/>
+      <circle cx="28" cy="78" r="18" fill="#E6B3B0"/>
+      <circle cx="68" cy="64" r="12" fill="#C6934B" fill-opacity="0.6"/>
+      <path d="M18 112C38 80 70 64 114 60" stroke="#C6934B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M56 22C84 30 102 48 116 74" stroke="#5E0B26" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
     </svg>
 
-    <div class="container">
+    <div class="container reveal">
       <p class="section-tag">Save The Date</p>
       <div class="hero-names">
         ICHA
         <span class="hero-and">and</span>
         YUDA
       </div>
+      <p class="hero-lead">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.</p>
       <div class="date-pill">
         <span>MINGGU</span>
         <strong>03</strong>
@@ -83,9 +97,10 @@
   </section>
 
   <!-- QUOTE -->
-  <section>
+  <section class="reveal">
     <div class="container">
       <div class="card quote-card">
+        <p class="bismillah">Bismillahirrahmanirrahim</p>
         <p>“Dan di antara bukti-bukti kekuasaan Allah diciptakan-Nya untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tentram di sampingnya, dan dijadikan-Nya kasih sayang di antara kamu. Sesungguhnya yang demikian menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berfikir.”</p>
         <p class="quote-ref">(Q.S. Ar-Rum : 21)</p>
       </div>
@@ -93,51 +108,72 @@
   </section>
 
   <!-- MEMPELAI -->
-  <section id="mempelai">
+  <section id="mempelai" class="reveal">
     <div class="container">
       <div class="section-header">
         <p class="section-tag">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
         <h2 class="section-title">Mempelai</h2>
         <div class="divider"></div>
+        <p class="section-intro">
+          Maha suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.<br />
+          Ya Allah, perkenankanlah kami menikahkan putra-putri kami:
+        </p>
       </div>
 
-      <div class="card couple-grid">
-        <div>
-          <h3 class="person-name font-script">Annisa</h3>
-          <p class="person-parents">Putri kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
+      <div class="card couple-card">
+        <div class="couple-grid">
+          <div class="person-box">
+            <div class="monogram">I</div>
+            <h3 class="person-name font-script">Annisa</h3>
+            <p class="person-parents">Putri kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
+          </div>
+          <div class="couple-amp font-serif">&amp;</div>
+          <div class="person-box">
+            <div class="monogram">Y</div>
+            <h3 class="person-name font-script">Yuda Setiawan Surbakti</h3>
+            <p class="person-parents">Putra kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
+          </div>
         </div>
-        <div>
-          <h3 class="person-name font-script">Yuda Setiawan Surbakti</h3>
-          <p class="person-parents">Putra kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
-        </div>
+        <p class="couple-prayer">
+          Untuk mengikuti sunnah Rosul-Mu dalam rangka membentuk keluarga yang sakinah, mawaddah, warahmah.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- ACARA & LOKASI -->
-  <section id="acara">
+  <section id="acara" class="reveal">
     <div class="container">
       <div class="section-header">
         <p class="section-tag">Rangkaian Acara</p>
         <h2 class="section-title">Waktu &amp; Tempat</h2>
         <div class="divider"></div>
+        <p class="section-intro">
+          Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan acara Akad &amp; Resepsi pernikahan putra-putri kami, yang Insya Allah akan diselenggarakan pada:
+        </p>
       </div>
 
       <div class="events-grid">
         <div class="card event-card">
+          <span class="event-badge">01</span>
           <h3 class="event-title">Akad Nikah</h3>
           <p class="event-meta"><strong>Minggu, 03 Januari 2027</strong></p>
-          <p class="event-meta">Pukul 07.30 WIB</p>
+          <p class="event-meta">Pukul 07.30 WIB — Selesai</p>
           <p class="event-place">Kediaman Mempelai Wanita</p>
         </div>
 
         <div class="card event-card">
+          <span class="event-badge">02</span>
           <h3 class="event-title">Resepsi Nikah</h3>
           <p class="event-meta"><strong>Minggu, 03 Januari 2027</strong></p>
-          <p class="event-meta">Pukul 19.30 WIB</p>
+          <p class="event-meta">Pukul 19.30 WIB — Selesai</p>
           <p class="event-place">Gedung Diponegoro</p>
         </div>
       </div>
+
+      <p class="closing-invite">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu kepada kedua mempelai.
+      </p>
 
       <div style="text-align: center; margin-top: 1.5rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
         <a class="btn btn-primary" href="https://maps.app.goo.gl/MycwkMQon8X9oAmv5" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
@@ -146,13 +182,40 @@
     </div>
   </section>
 
+  <!-- KISAH CINTA -->
+  <section id="kisah" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Perjalanan Kami</p>
+        <h2 class="section-title">Kisah Singkat</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="card story-card">
+          <span class="story-step">Awal Pertemuan</span>
+          <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
+        </div>
+        <div class="card story-card">
+          <span class="story-step">Komitmen &amp; Lamaran</span>
+          <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
+        </div>
+        <div class="card story-card">
+          <span class="story-step">Menuju Pelaminan — 03 Januari 2027</span>
+          <p>InsyaAllah di hari yang penuh berkah ini kami memulai babak baru sebagai suami istri dalam keluarga yang sakinah, mawaddah, warahmah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- GALERI FOTO PREWED (SLIDER) -->
-  <section id="galeri">
+  <section id="galeri" class="reveal">
     <div class="container">
       <div class="section-header">
         <p class="section-tag">Momen Bahagia</p>
         <h2 class="section-title">Galeri Foto Prewed</h2>
         <div class="divider"></div>
+        <p class="section-intro">Potret kebersamaan kami sebelum melangkah ke hari bahagia.</p>
       </div>
 
       <div class="gallery-toolbar">
@@ -181,12 +244,13 @@
   </section>
 
   <!-- RSVP & UCAPAN -->
-  <section id="rsvp">
+  <section id="rsvp" class="reveal">
     <div class="container">
       <div class="section-header">
         <p class="section-tag">Doa &amp; Konfirmasi</p>
         <h2 class="section-title">Ucapan &amp; RSVP</h2>
         <div class="divider"></div>
+        <p class="section-intro">Kirimkan doa terbaik serta konfirmasi kehadiran Anda untuk kami.</p>
       </div>
 
       <div class="card">
@@ -214,8 +278,8 @@
     </div>
   </section>
 
-  <!-- AMPLOP DIGITAL & GENERATOR LINK TAMU -->
-  <section id="hadiah">
+  <!-- AMPLOP DIGITAL -->
+  <section id="hadiah" class="reveal">
     <div class="container">
       <div class="section-header">
         <p class="section-tag">Tanda Kasih</p>
@@ -232,22 +296,26 @@
         <button id="btn-copy-rek" class="btn btn-outline" type="button">Salin No. Rekening</button>
       </div>
 
-      <div class="tester-box">
-        <span style="font-size: 0.84rem; font-weight: 600; color: var(--burgundy); width: 100%;">Buat &amp; Salin Link Nama Tamu (<code>?to=...</code>):</span>
-        <input id="guest-gen-input" class="form-control" type="text" placeholder="Ketik nama tamu, misal: Budi Santoso" />
-        <button id="btn-gen-link" class="btn btn-primary" type="button">Salin Link Tamu</button>
-      </div>
+      <details class="host-tools">
+        <summary>Alat Pembuat Link Tamu (Khusus Mempelai)</summary>
+        <div class="tester-box">
+          <span style="font-size: 0.84rem; font-weight: 600; color: var(--burgundy); width: 100%;">Buat &amp; Salin Link Nama Tamu (<code>?to=...</code>):</span>
+          <input id="guest-gen-input" class="form-control" type="text" placeholder="Ketik nama tamu, misal: Budi Santoso" />
+          <button id="btn-gen-link" class="btn btn-primary" type="button">Salin Link Tamu</button>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p style="font-size: 0.82rem; opacity: 0.9; margin-bottom: 0.75rem;">
+      <p style="font-size: 0.84rem; opacity: 0.92; margin-bottom: 1rem;">
         <strong>Turut Mengundang:</strong><br />
         Jayadi &amp; Nurmawan sekeluarga &bull; Darius Surbakti (Alm) &amp; Juliana Br Sembiring
       </p>
-      <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p>Atas kehadiran dan do'a restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
+      <p style="margin-top: 0.5rem;">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <span class="font-script">Icha &amp; Yuda</span>
     </div>
   </footer>

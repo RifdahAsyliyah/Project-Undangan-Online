@@ -1,9 +1,24 @@
 (function () {
   // === KONFIGURASI GOOGLE SHEETS ===
-  // Tempel URL Web App dari Google Apps Script di bawah ini (kosongkan dulu jika belum setup)
   const GOOGLE_SCRIPT_URL = '';
 
-  // 1. Baca parameter ?to=Nama+Tamu dari URL
+  // 1. Scroll Reveal Animation
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+
+  // 2. Baca parameter ?to=Nama+Tamu dari URL
   const params = new URLSearchParams(window.location.search);
   const guestParam = params.get('to');
   const guestNameEl = document.getElementById('cover-guest-name');
@@ -25,7 +40,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  // 2. Musik Latar (Pakai assets/musik.mp3 jika ada, fallback ke instrumen Web Audio)
+  // 3. Musik Latar (Pakai assets/musik.mp3 jika ada, fallback ke instrumen Web Audio)
   let audioCtx = null;
   let musicInterval = null;
   let isPlaying = false;
@@ -122,16 +137,11 @@
   });
 
   musicBtn.addEventListener('click', () => {
-    if (isPlaying) {
-      stopMusic();
-      showToast('Musik dijeda');
-    } else {
-      startMusic();
-      showToast('Musik diputar');
-    }
+    if (isPlaying) { stopMusic(); showToast('Musik dijeda'); }
+    else { startMusic(); showToast('Musik diputar'); }
   });
 
-  // 3. Cover
+  // 4. Cover
   const cover = document.getElementById('cover');
   document.getElementById('btn-open-invite').addEventListener('click', () => {
     cover.classList.add('opened');
@@ -139,7 +149,7 @@
     startMusic();
   });
 
-  // 4. Countdown
+  // 5. Countdown
   const targetDate = new Date('2027-01-03T07:30:00+07:00').getTime();
   function updateCountdown() {
     const diff = Math.max(0, targetDate - Date.now());
@@ -151,12 +161,12 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 5. Galeri Slider (Ganti src ke 'assets/prewed-1.jpg', dst. jika file sudah ada)
+  // 6. Galeri Slider
   let photos = [
-    { id: 1, title: 'Foto Prewed 1', desc: 'assets/prewed-1.jpg', src: null },
-    { id: 2, title: 'Foto Prewed 2', desc: 'assets/prewed-2.jpg', src: null },
-    { id: 3, title: 'Foto Prewed 3t', desc: 'assets/prewed-3.jpg', src: null },
-    { id: 4, title: 'Foto Prewed 4', desc: 'assets/prewed-4.jpg', src: null }
+    { id: 1, title: 'Foto Prewed 1 — Momen Lamaran', desc: 'Simpan di assets/prewed-1.jpg', src: null },
+    { id: 2, title: 'Foto Prewed 2 — Outdoor Session', desc: 'Simpan di assets/prewed-2.jpg', src: null },
+    { id: 3, title: 'Foto Prewed 3 — Busana Adat', desc: 'Simpan di assets/prewed-3.jpg', src: null },
+    { id: 4, title: 'Foto Prewed 4 — Menuju Halal', desc: 'Simpan di assets/prewed-4.jpg', src: null }
   ];
   let currentSlide = 0;
   let currentLightboxIdx = 0;
@@ -285,7 +295,7 @@
 
   renderGallery();
 
-  // 6. Ucapan & RSVP (Otomatis sinkron ke Google Sheets jika GOOGLE_SCRIPT_URL diisi)
+  // 7. Ucapan & RSVP
   const STORAGE_KEY = 'icha_yuda_wishes_v1';
   let wishes = [
     { name: 'Keluarga Besar', status: 'Hadir', msg: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }
@@ -321,9 +331,7 @@
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL);
         const data = await res.json();
-        if (Array.isArray(data) && data.length) {
-          wishes = data.reverse();
-        }
+        if (Array.isArray(data) && data.length) wishes = data.reverse();
       } catch (e) {}
     } else {
       try {
@@ -348,10 +356,7 @@
 
     if (GOOGLE_SCRIPT_URL) {
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({ name, status, msg })
-        });
+        await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ name, status, msg }) });
       } catch (err) {}
     }
 
@@ -364,7 +369,7 @@
     showToast('Terima kasih atas ucapan dan doanya!');
   });
 
-  // 7. Salin Rekening & Link Tamu
+  // 8. Salin Rekening & Link Tamu
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
@@ -388,13 +393,13 @@
 
   document.getElementById('btn-gen-link').addEventListener('click', () => {
     const val = document.getElementById('guest-gen-input').value.trim() || 'Tamu Undangan';
-    const base = window.location.origin !== 'null' ? window.location.origin + window.location.pathname : 'https://undanganichadanyuda.vercel.app';
+    const base = window.location.origin !== 'null' ? window.location.origin + window.location.pathname : 'https://undangan-icha-yuda.vercel.app/';
     const url = `${base}?to=${encodeURIComponent(val)}`;
     guestNameEl.textContent = val;
     copyText(url, `Link untuk "${val}" disalin!`);
   });
 
-  // 8. Simpan Tanggal (.ics)
+  // 9. Simpan Tanggal (.ics)
   document.getElementById('btn-save-cal').addEventListener('click', () => {
     const ics = [
       'BEGIN:VCALENDAR',
