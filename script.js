@@ -164,8 +164,8 @@
     { src: 'assets/prewed-13.jpg', title: 'Momen 3', layout: 'wide' },
     { src: 'assets/prewed-3.jpg', title: 'Momen 4', layout: '' },
     { src: 'assets/prewed-4.jpg', title: 'Momen 5', layout: '' },
-    { src: 'assets/prewed-8.jpg', title: 'Momen 6', layout: '' },
-    { src: 'assets/prewed-9.jpg', title: 'Momen 7', layout: '' },
+    { src: 'assets/prewed-9.jpg', title: 'Momen 6', layout: '' },
+    { src: 'assets/prewed-8.jpg', title: 'Momen 7', layout: '' },
     { src: 'assets/prewed-10.jpg', title: 'Momen 8', layout: 'wide' },
     { src: 'assets/prewed-11.jpg', title: 'Momen 9', layout: '' },
     { src: 'assets/prewed-12.jpg', title: 'Momen 10', layout: '' },
@@ -173,7 +173,7 @@
     { src: 'assets/prewed-15.jpg', title: 'Momen 12', layout: '' },
     { src: 'assets/prewed-16.jpg', title: 'Momen 13', layout: '' },
     { src: 'assets/prewed-17.jpg', title: 'Momen 14', layout: '' },
-    { src: 'assets/prewed-18.jpg', title: 'Momen 15', layout: 'solo-center' },
+    { src: 'assets/prewed-18.jpg', title: 'Momen 15', layout: '' },
     { src: 'assets/prewed-19.jpg', title: 'Momen 16', layout: 'wide' }
   ];
   const galleryGrid = document.getElementById('gallery-grid');
