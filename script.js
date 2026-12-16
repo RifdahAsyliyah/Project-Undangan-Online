@@ -157,12 +157,24 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 6. Galeri & Lightbox
+  // 6. Galeri Editorial Bebas Terpotong (Portrait 2-kolom + Landscape Lebar Penuh)
   const photos = [
-    { src: 'assets/prewed-1.jpg', title: 'Prewed 1' },
-    { src: 'assets/prewed-2.jpg', title: 'Prewed 2' },
-    { src: 'assets/prewed-3.jpg', title: 'Prewed 3' },
-    { src: 'assets/prewed-4.jpg', title: 'Prewed 4' }
+    { src: 'assets/prewed-1.jpg', title: 'Momen 1', layout: '' },
+    { src: 'assets/prewed-2.jpg', title: 'Momen 2', layout: '' },
+    { src: 'assets/prewed-13.jpg', title: 'Momen 3', layout: 'wide' },
+    { src: 'assets/prewed-3.jpg', title: 'Momen 4', layout: '' },
+    { src: 'assets/prewed-4.jpg', title: 'Momen 5', layout: '' },
+    { src: 'assets/prewed-8.jpg', title: 'Momen 6', layout: '' },
+    { src: 'assets/prewed-9.jpg', title: 'Momen 7', layout: '' },
+    { src: 'assets/prewed-10.jpg', title: 'Momen 8', layout: 'wide' },
+    { src: 'assets/prewed-11.jpg', title: 'Momen 9', layout: '' },
+    { src: 'assets/prewed-12.jpg', title: 'Momen 10', layout: '' },
+    { src: 'assets/prewed-14.jpg', title: 'Momen 11', layout: '' },
+    { src: 'assets/prewed-15.jpg', title: 'Momen 12', layout: '' },
+    { src: 'assets/prewed-16.jpg', title: 'Momen 13', layout: '' },
+    { src: 'assets/prewed-17.jpg', title: 'Momen 14', layout: '' },
+    { src: 'assets/prewed-18.jpg', title: 'Momen 15', layout: 'solo-center' },
+    { src: 'assets/prewed-19.jpg', title: 'Momen 16', layout: 'wide' }
   ];
   const galleryGrid = document.getElementById('gallery-grid');
   const lightbox = document.getElementById('lightbox');
@@ -172,8 +184,8 @@
 
   photos.forEach((p, idx) => {
     const item = document.createElement('div');
-    item.className = 'gallery-item';
-    item.innerHTML = `<img src="${p.src}" alt="${p.title}" />`;
+    item.className = `gallery-item ${p.layout || ''}`.trim();
+    item.innerHTML = `<img src="${p.src}" alt="${p.title}" loading="lazy" onerror="this.parentElement.style.display='none'" />`;
     item.addEventListener('click', () => openLightbox(idx));
     galleryGrid.appendChild(item);
   });

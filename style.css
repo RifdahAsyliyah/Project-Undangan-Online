@@ -53,7 +53,7 @@ body.locked { overflow: hidden; height: 100vh; }
   inset: 0;
   background:
     linear-gradient(180deg, rgba(45, 6, 18, 0.65) 0%, rgba(35, 4, 14, 0.88) 100%),
-    url('assets/prewed-1.jpg') center / cover no-repeat;
+    url('assets/prewed-13.jpg') center / cover no-repeat;
 }
 
 .cover-content { position: relative; z-index: 2; padding: 2rem 1.5rem; max-width: 420px; width: 100%; }
@@ -320,7 +320,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .ayat-ref { margin-top: 0.85rem; font-size: 0.82rem; color: var(--gold-soft); font-weight: 600; }
 
 .feature-photo { margin-top: 1.25rem; border-radius: 20px; overflow: hidden; border: 2px solid rgba(226, 190, 132, 0.35); }
-.feature-photo img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.feature-photo img { width: 100%; display: block; aspect-ratio: 3 / 4; object-fit: cover; }
 
 /* Mempelai Velvet */
 .bismillah-gold { font-size: 1.35rem; color: var(--gold-soft); margin-bottom: 0.25rem; }
@@ -373,9 +373,45 @@ body.locked { overflow: hidden; height: 100vh; }
 .story-block h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--burgundy); margin-bottom: 0.25rem; }
 .story-block p { font-size: 0.86rem; color: var(--muted); }
 
-.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1.25rem; }
-.gallery-item { border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 4; border: 2px solid rgba(198, 147, 75, 0.45); cursor: pointer; background: #FFFFFF; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.story-card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.story-thumb {
+  width: 78px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid rgba(198, 147, 75, 0.55);
+  flex-shrink: 0;
+}
+
+.story-copy h4 { margin-bottom: 0.2rem; }
+
+/* Editorial Gallery (Proporsi Asli — Bebas Terpotong) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 1.35rem;
+}
+
+.gallery-item {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(198, 147, 75, 0.45);
+  cursor: pointer;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(67, 6, 26, 0.08);
+}
+
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.solo-center { grid-column: span 2; max-width: 68%; margin: 0 auto; }
+.gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
 .gallery-item:hover img { transform: scale(1.04); }
 
 /* Gift ATM & RSVP */
