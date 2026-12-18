@@ -637,8 +637,9 @@ body.locked { overflow: hidden; height: 100vh; }
   margin-bottom: 0.25rem;
 }
 
-.bri-logo-svg { height: 27px; width: auto; display: block; }
-.bca-logo-svg { height: 28px; width: auto; display: block; }
+.atm-logo-img { display: block; width: auto; object-fit: contain; }
+.bri-logo-img { height: 26px; max-width: 138px; }
+.bca-logo-img { height: 27px; max-width: 112px; }
 
 .atm-chip-row {
   position: relative;
