@@ -172,9 +172,8 @@
     { src: 'assets/prewed-14.jpg', title: 'Momen 11', layout: '' },
     { src: 'assets/prewed-15.jpg', title: 'Momen 12', layout: '' },
     { src: 'assets/prewed-16.jpg', title: 'Momen 13', layout: '' },
-    { src: 'assets/prewed-17.jpg', title: 'Momen 14', layout: '' },
-    { src: 'assets/prewed-18.jpg', title: 'Momen 15', layout: '' },
-    { src: 'assets/prewed-19.jpg', title: 'Momen 16', layout: 'wide' }
+    { src: 'assets/prewed-18.jpg', title: 'Momen 14', layout: '' },
+    { src: 'assets/prewed-19.jpg', title: 'Momen 15', layout: 'wide' }
   ];
   const galleryGrid = document.getElementById('gallery-grid');
   const lightbox = document.getElementById('lightbox');
