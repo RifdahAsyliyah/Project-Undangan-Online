@@ -1,5 +1,5 @@
 (function () {
-  // === KONFIGURASI GOOGLE SHEETS ===
+  // === KONFIGURASI GOOGLE SHEETS (TERHUBUNG LANGSUNG) ===
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby2Bjox-t4lbp7ZXuX0Otr8xpdlVJUXU_WEfUSV5p97l2c0pu3C7kPH9__WLaFsohSC/exec';
 
   // 1. Scroll Reveal
@@ -26,7 +26,7 @@
   if (guestParam && guestParam.trim() !== '') {
     const cleanName = guestParam.trim();
     guestNameEl.textContent = cleanName;
-    rsvpNameInput.value = cleanName;
+    if (rsvpNameInput) rsvpNameInput.value = cleanName;
   }
 
   // Toast
@@ -39,15 +39,12 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
   }
 
-  // 3. Musik (Kompatibel iPhone & Android + Sync dengan Player Bar)
+  // 3. Musik (Kompatibel iPhone/Safari & Android)
   let audioCtx = null;
   let musicInterval = null;
   let isPlaying = false;
   const bgAudio = document.getElementById('bg-audio');
   const musicBtn = document.getElementById('music-toggle');
-  const playerBtn = document.getElementById('player-play-btn');
-  const playerIcon = document.getElementById('player-icon');
-  const playerStatus = document.getElementById('player-status');
 
   const progression = [
     { bass: 130.81, chord: [261.63, 329.63, 392.00], melody: 659.25 },
@@ -75,8 +72,6 @@
   function updateMusicUI(playing) {
     isPlaying = playing;
     musicBtn.classList.toggle('playing', playing);
-    if (playerIcon) playerIcon.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
-    if (playerStatus) playerStatus.textContent = playing ? 'Sedang diputar...' : 'Dijeda — klik untuk memutar';
   }
 
   function startSynth() {
@@ -120,44 +115,46 @@
     updateMusicUI(false);
   }
 
-  function toggleMusic() {
+  musicBtn.addEventListener('click', () => {
     if (isPlaying) { stopMusic(); showToast('Musik dijeda'); }
     else { startMusic(); showToast('Musik diputar'); }
-  }
-
-  musicBtn.addEventListener('click', toggleMusic);
-  if (playerBtn) playerBtn.addEventListener('click', toggleMusic);
-
-  // 4. Cover Buka Amplop Segel Lilin
-  const cover = document.getElementById('cover');
-  const envelopeTrigger = document.getElementById('envelope-trigger');
-  function openEnvelope() {
-    if (envelopeTrigger.classList.contains('opening')) return;
-    envelopeTrigger.classList.add('opening');
-    startMusic();
-    setTimeout(() => {
-      cover.classList.add('opened');
-      document.body.classList.remove('locked');
-    }, 550);
-  }
-  envelopeTrigger.addEventListener('click', openEnvelope);
-  envelopeTrigger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') openEnvelope();
   });
 
-  // 5. Countdown
+  // 4. Tombol Buka Undangan
+  const cover = document.getElementById('cover');
+  const openBtn = document.getElementById('btn-open-invite');
+  openBtn.addEventListener('click', () => {
+    startMusic();
+    cover.classList.add('opened');
+    document.body.classList.remove('locked');
+  });
+
+  // 5. Countdown dengan Tick Pop
   const targetDate = new Date('2027-01-03T07:30:00+07:00').getTime();
+  function setDigit(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const str = String(val).padStart(2, '0');
+    if (el.textContent !== str) {
+      el.textContent = str;
+      el.classList.remove('tick');
+      void el.offsetWidth;
+      el.classList.add('tick');
+      setTimeout(() => el.classList.remove('tick'), 260);
+    }
+  }
+
   function updateCountdown() {
     const diff = Math.max(0, targetDate - Date.now());
-    document.getElementById('cd-days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById('cd-hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    document.getElementById('cd-mins').textContent = Math.floor((diff / (1000 * 60)) % 60);
-    document.getElementById('cd-secs').textContent = Math.floor((diff / 1000) % 60);
+    setDigit('cd-days', Math.floor(diff / (1000 * 60 * 60 * 24)));
+    setDigit('cd-hours', Math.floor((diff / (1000 * 60 * 60)) % 24));
+    setDigit('cd-mins', Math.floor((diff / (1000 * 60)) % 60));
+    setDigit('cd-secs', Math.floor((diff / 1000) % 60));
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 6. Galeri Editorial Bebas Terpotong (Portrait 2-kolom + Landscape Lebar Penuh)
+  // 6. Galeri Editorial Bebas Terpotong + Fullscreen Lightbox Slider
   const photos = [
     { src: 'assets/prewed-1.jpg', title: 'Momen 1', layout: '' },
     { src: 'assets/prewed-2.jpg', title: 'Momen 2', layout: '' },
@@ -175,6 +172,7 @@
     { src: 'assets/prewed-18.jpg', title: 'Momen 14', layout: '' },
     { src: 'assets/prewed-19.jpg', title: 'Momen 15', layout: 'wide' }
   ];
+
   const galleryGrid = document.getElementById('gallery-grid');
   const lightbox = document.getElementById('lightbox');
   const lbBody = document.getElementById('lightbox-body');
@@ -192,7 +190,7 @@
   function openLightbox(idx) {
     currentIdx = (idx + photos.length) % photos.length;
     lbBody.innerHTML = `<img src="${photos[currentIdx].src}" alt="${photos[currentIdx].title}" />`;
-    lbCaption.textContent = `${photos[currentIdx].title} (${currentIdx + 1}/${photos.length})`;
+    lbCaption.textContent = `${currentIdx + 1} / ${photos.length}`;
     lightbox.classList.add('active');
   }
 
@@ -200,29 +198,45 @@
   document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIdx + 1));
   document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('active'));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
-
-  // 7. Wedding Gift Toggle & Copy
-  const giftPanels = document.getElementById('gift-panels');
-  document.getElementById('btn-toggle-gift').addEventListener('click', () => {
-    giftPanels.classList.toggle('open');
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+    if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+    if (e.key === 'Escape') lightbox.classList.remove('active');
   });
 
-  document.querySelectorAll('.btn-copy-mini').forEach((btn) => {
+  // Staggered reveal for gallery items
+  const gItems = document.querySelectorAll('.gallery-item');
+  if ('IntersectionObserver' in window) {
+    const gObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          gObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    gItems.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 2) * 80}ms`;
+      gObs.observe(el);
+    });
+  } else {
+    gItems.forEach((el) => el.classList.add('in-view'));
+  }
+
+  // 7. Copy Nomor Rekening BRI & BCA
+  document.querySelectorAll('.btn-copy-dark').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-copy');
-      const text = document.getElementById(targetId).textContent.trim();
-      const markCopied = () => {
+      const text = document.getElementById(btn.getAttribute('data-copy')).textContent.trim();
+      const done = () => {
         showToast('Copy Successfully!');
         const orig = btn.textContent;
         btn.textContent = 'Copied ✓';
         btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('copied');
-        }, 1800);
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied);
+        navigator.clipboard.writeText(text).then(done);
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -230,12 +244,12 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        markCopied();
+        done();
       }
     });
   });
 
-  // 8. RSVP & Counter Hadir / Tidak Hadir
+  // 8. RSVP & Counter (Sinkron Google Sheets)
   const STORAGE_KEY = 'icha_yuda_wishes_arch_v1';
   let wishes = [
     { name: 'Keluarga Besar', status: 'Hadir', msg: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }
@@ -256,14 +270,14 @@
           <span class="wish-name"></span>
           <span class="wish-badge"></span>
         </div>
-        <p style="font-size:0.84rem;"></p>
+        <p class="wish-msg"></p>
       `;
       div.querySelector('.wish-name').textContent = w.name;
       div.querySelector('.wish-badge').textContent = w.status;
-      div.querySelector('p').textContent = w.msg;
+      div.querySelector('.wish-msg').textContent = w.msg;
       wishesList.appendChild(div);
     });
-    document.getElementById('comment-count').textContent = `${wishes.length} Comments`;
+    document.getElementById('comment-count').textContent = `${wishes.length} Ucapan`;
     document.getElementById('count-hadir').textContent = hadir;
     document.getElementById('count-tidak').textContent = tidak;
   }
@@ -306,92 +320,88 @@
     showToast('Terima kasih atas ucapan dan doanya!');
   });
 
-  // 9. Animasi Ketik / Shimmer Per Huruf (seperti referensi video)
+  // 9. Animasi Ketik / Shimmer Per Huruf
   function prepareTypeReveal(el) {
     let charIndex = 0;
     const totalLen = (el.textContent || '').trim().length || 1;
-    const stepMs = Math.min(22, Math.max(8, Math.floor(1350 / totalLen)));
-
+    const stepMs = Math.min(20, Math.max(8, Math.floor(1300 / totalLen)));
     function processNode(node) {
       if (node.nodeType === Node.TEXT_NODE) {
-        const text = node.nodeValue;
-        if (!text) return document.createTextNode('');
         const frag = document.createDocumentFragment();
-        const tokens = text.split(/(\s+)/);
-        tokens.forEach((token) => {
+        node.nodeValue.split(/(\s+)/).forEach((token) => {
           if (!token) return;
           if (/^\s+$/.test(token)) {
             frag.appendChild(document.createTextNode(token));
           } else {
-            const wordSpan = document.createElement('span');
-            wordSpan.className = 'tw-word';
+            const w = document.createElement('span');
+            w.className = 'tw-word';
             for (const ch of token) {
-              const chSpan = document.createElement('span');
-              chSpan.className = 'tw-char';
-              // Tambahkan sedikit variasi acak agar munculnya puitis
-              const jitter = Math.round((Math.sin(charIndex * 1.9) + 1) * 75);
-              chSpan.style.setProperty('--d', `${charIndex * stepMs + jitter}ms`);
-              chSpan.textContent = ch;
-              wordSpan.appendChild(chSpan);
+              const c = document.createElement('span');
+              c.className = 'tw-char';
+              const jitter = Math.round((Math.sin(charIndex * 1.9) + 1) * 70);
+              c.style.setProperty('--d', `${charIndex * stepMs + jitter}ms`);
+              c.textContent = ch;
+              w.appendChild(c);
               charIndex++;
             }
-            frag.appendChild(wordSpan);
+            frag.appendChild(w);
           }
         });
         return frag;
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         const clone = node.cloneNode(false);
-        Array.from(node.childNodes).forEach((child) => {
-          clone.appendChild(processNode(child));
-        });
+        Array.from(node.childNodes).forEach((ch) => clone.appendChild(processNode(ch)));
         return clone;
       }
       return node.cloneNode(true);
     }
-
     const children = Array.from(el.childNodes);
     el.innerHTML = '';
-    children.forEach((child) => el.appendChild(processNode(child)));
+    children.forEach((ch) => el.appendChild(processNode(ch)));
   }
 
   const typeEls = document.querySelectorAll('.type-reveal');
-  typeEls.forEach((el) => prepareTypeReveal(el));
-
+  typeEls.forEach(prepareTypeReveal);
   if ('IntersectionObserver' in window) {
-    const typeObserver = new IntersectionObserver((entries) => {
+    const tObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-typed');
-          typeObserver.unobserve(entry.target);
+          tObs.unobserve(entry.target);
         }
       });
     }, { threshold: 0.15 });
-    typeEls.forEach((el) => {
-      if (el.closest('#cover')) {
-        setTimeout(() => el.classList.add('is-typed'), 120);
-      } else {
-        typeObserver.observe(el);
-      }
-    });
+    typeEls.forEach((el) => tObs.observe(el));
   } else {
     typeEls.forEach((el) => el.classList.add('is-typed'));
   }
 
-  // 10. Partikel Kilau Emas Halus (Floating Sparkles)
+  // 10. Partikel Bintang / Kilau Emas Halus
   const sparklesLayer = document.getElementById('sparkles-layer');
   if (sparklesLayer) {
     const glyphs = ['✦', '•', '✧'];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
       const sp = document.createElement('span');
       sp.className = 'sparkle-dot';
       sp.textContent = glyphs[i % glyphs.length];
-      sp.style.left = `${(i * 6.3 + (i % 3) * 4) % 96}%`;
-      sp.style.top = `${10 + ((i * 17) % 82)}%`;
-      sp.style.fontSize = `${9 + (i % 4) * 3}px`;
-      sp.style.setProperty('--dur', `${7 + (i % 5) * 1.6}s`);
-      sp.style.setProperty('--delay', `${(i * 0.55) % 5}s`);
+      sp.style.left = `${(i * 5.7 + (i % 3) * 3.5) % 96}%`;
+      sp.style.top = `${8 + ((i * 15) % 85)}%`;
+      sp.style.fontSize = `${8 + (i % 4) * 3}px`;
+      sp.style.setProperty('--dur', `${7 + (i % 5) * 1.5}s`);
+      sp.style.setProperty('--delay', `${(i * 0.5) % 5}s`);
       sparklesLayer.appendChild(sp);
     }
   }
 
+  // 11. Scroll Progress Bar Emas
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = `${docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
 })();

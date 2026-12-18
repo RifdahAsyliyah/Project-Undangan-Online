@@ -3,330 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Wedding Of Icha &amp; Yuda" />
+  <meta property="og:description" content="Jumat, 01 Januari 2027 (Akad) &amp; Minggu, 03 Januari 2027 (Resepsi). Klik untuk membuka undangan." />
+  <meta property="og:url" content="https://undanganichadanyuda.vercel.app/" />
+  <meta property="og:image" content="https://undanganichadanyuda.vercel.app/assets/prewed-2.jpg" />
   <title>The Wedding Of Icha &amp; Yuda — 03 Januari 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <div id="sparkles-layer" class="sparkles-layer" aria-hidden="true"></div>
 
-  <!-- 1. COVER AMPLOP SEGEL LILIN (WAX SEAL) -->
-  <div id="cover" class="cover">
-    <div class="cover-bg"></div>
-    <img src="assets/floral-corner.png" alt="" class="floral-deco cover-floral-tl" aria-hidden="true" onerror="this.style.display='none'" />
-    <img src="assets/floral-corner.png" alt="" class="floral-deco cover-floral-br" aria-hidden="true" onerror="this.style.display='none'" />
-    <div class="cover-content">
-      <p class="cover-subtitle type-reveal">WE'RE GETTING MARRIED</p>
-      <h1 class="cover-names font-script">Icha &amp; Yuda</h1>
-      <p class="cover-dear type-reveal">Dear, <span id="cover-guest-name" class="cover-guest">Tamu Undangan</span></p>
+  <!-- SPLIT-SCREEN SHELL (ala by.thelove.id) -->
+  <div class="app-shell">
 
-      <div id="envelope-trigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka Amplop Undangan">
-        <div class="envelope-body">
-          <svg class="envelope-folds" viewBox="0 0 260 165" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,165 L108,82 Q130,66 152,82 L260,165 Z" fill="rgba(223, 204, 194, 0.42)"/>
-            <path d="M0,0 L108,82 L0,165 Z" fill="rgba(232, 215, 206, 0.25)"/>
-            <path d="M260,0 L152,82 L260,165 Z" fill="rgba(232, 215, 206, 0.25)"/>
-            <path d="M0,165 L112,80 Q130,68 148,80 L260,165" fill="none" stroke="rgba(198,147,75,0.28)" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="envelope-flap">
-          <svg viewBox="0 0 260 98" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#EFE3DC"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,12 Q0,0 12,0 L248,0 Q260,0 260,12 L143,89 Q130,97 117,89 Z" fill="url(#flapGrad)" stroke="rgba(198,147,75,0.38)" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="wax-seal">
-          <span>I &amp; Y</span>
-        </div>
+    <!-- PANEL KIRI (Desktop Only — Fixed Moody Showcase) -->
+    <aside class="desktop-showcase" aria-hidden="true">
+      <div class="showcase-bg"></div>
+      <div class="showcase-vignette"></div>
+      <div class="showcase-caption">
+        <p class="sc-sub">The Wedding Of</p>
+        <h1 class="sc-names font-script">Icha &amp; Yuda</h1>
+        <p class="sc-date">Minggu, 03 Januari 2027</p>
       </div>
+    </aside>
 
-      <p class="click-hint">CLICK ENVELOPE TO OPEN</p>
-    </div>
-  </div>
+    <!-- PANEL KANAN (Scrollable Mobile-Proportioned Column) -->
+    <main class="invite-column" id="invite-column">
 
-  <!-- 2. HERO ARCH OVAL + GUNUNG BUNGA + PLAYER BAR -->
-  <section class="dark-section hero-section">
-    <div class="arch-card hero-arch reveal">
-      <img src="assets/floral-corner.png" alt="" class="floral-deco arch-floral-tl" aria-hidden="true" onerror="this.style.display='none'" />
-      <div class="arch-bg"></div>
-      <div class="arch-inner">
-        <p class="mini-label">The Wedding Of</p>
-        <h2 class="script-title font-script">Icha &amp; Yuda</h2>
-        <p class="arch-date">03 . 01 . 2027</p>
-        <a href="#save-date" class="btn-pill-dark">Save The Date</a>
-      </div>
-    </div>
+      <!-- 1. COVER PEMBUKA (di dalam kolom kanan agar serasi di desktop & fullscreen di HP) -->
+      <div id="cover" class="cover">
+        <div class="cover-bg"></div>
+        <div class="cover-overlay"></div>
+        <img src="assets/floral-corner.png" alt="" class="floral-deco cover-floral-tl" aria-hidden="true" onerror="this.style.display='none'" />
+        <img src="assets/floral-corner.png" alt="" class="floral-deco cover-floral-br" aria-hidden="true" onerror="this.style.display='none'" />
 
-    <!-- Bar Pemutar Lagu (ala Video 2) -->
-    <div class="player-bar reveal">
-      <button id="player-play-btn" class="player-btn" type="button" aria-label="Putar atau jeda lagu">
-        <span id="player-icon">&#9654;</span>
-      </button>
-      <div class="player-info">
-        <span class="player-title">Wedding Song — Icha &amp; Yuda</span>
-        <span id="player-status" class="player-sub">Klik untuk memutar / menjeda lagu</span>
-      </div>
-    </div>
-  </section>
+        <div class="cover-content">
+          <p class="cover-eyebrow">The Wedding Of</p>
+          <h2 class="cover-title font-script">Icha &amp; Yuda</h2>
+          <p class="cover-date-top">Minggu, 03 Januari 2027</p>
 
-  <!-- 3. ALWAYS YOU (QS. AR-RUM: 21 + FOTO PREWED) -->
-  <section class="dark-section">
-    <div class="container">
-      <div class="arch-top-box reveal">
-        <p class="script-sub font-script">Always You</p>
-        <p class="ayat-text type-reveal">
-          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
-        </p>
-        <p class="ayat-ref type-reveal">(Q.S. Ar-Rum : 21)</p>
-      </div>
-      <div class="feature-photo reveal">
-        <img src="assets/prewed-6.jpg" alt="Icha dan Yuda" onerror="this.style.display='none'" />
-      </div>
-    </div>
-  </section>
+          <div class="cover-spacer"></div>
 
-  <!-- 4. KEDUA MEMPELAI (LATAR VELVET BURGUNDY MEWAH) -->
-  <section id="mempelai" class="velvet-section">
-    <div class="container center reveal">
-      <p class="bismillah-gold font-serif">Bismillahirrahmanirrahim</p>
-      <h2 class="section-gold-title font-serif">Kedua Mempelai</h2>
-      <p class="velvet-desc type-reveal">
-        Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir pada pernikahan:
-      </p>
+          <div class="cover-guest-box">
+            <p class="cover-dear">Kepada Yth.<br />Bapak/Ibu/Saudara/i</p>
+            <p id="cover-guest-name" class="cover-guest">Tamu Undangan</p>
+          </div>
 
-      <div class="oval-portrait velvet-frame">
-        <img src="assets/icha.jpg" alt="Annisa S.Pd" onerror="this.style.display='none'" />
-        <span class="portrait-fallback font-script">I</span>
-      </div>
-      <h3 class="bride-groom-gold font-script">Annisa S.Pd</h3>
-      <p class="velvet-parents">Putri Kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
+          <button id="btn-open-invite" class="btn-open-invite" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Buka Undangan</span>
+          </button>
 
-      <p class="amp-sep font-serif">&amp;</p>
-
-      <div class="oval-portrait velvet-frame">
-        <img src="assets/yuda.jpg" alt="Yuda Setiawan Surbakti, S.M" onerror="this.style.display='none'" />
-        <span class="portrait-fallback font-script">Y</span>
-      </div>
-      <h3 class="bride-groom-gold font-script">Yuda Setiawan Surbakti, S.M</h3>
-      <p class="velvet-parents">Putra Kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
-    </div>
-  </section>
-
-  <!-- 5. SAVE THE DATE + COUNTDOWN -->
-  <section id="save-date" class="dark-section center">
-    <div class="container reveal">
-      <h2 class="script-white font-script">Save The Date</h2>
-      <p class="dark-desc type-reveal">
-        Dan Kami bersyukur, dipertemukan Allah di waktu terbaik. Kini kami menanti hari istimewa kami.
-      </p>
-      <div class="countdown">
-        <div class="cd-box"><span id="cd-days" class="cd-num">0</span><span class="cd-lbl">Hari</span></div>
-        <div class="cd-box"><span id="cd-hours" class="cd-num">0</span><span class="cd-lbl">Jam</span></div>
-        <div class="cd-box"><span id="cd-mins" class="cd-num">0</span><span class="cd-lbl">Menit</span></div>
-        <div class="cd-box"><span id="cd-secs" class="cd-num">0</span><span class="cd-lbl">Detik</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. AKAD NIKAH & RESEPSI (KARTU OVAL ARCH GUNUNG BUNGA) -->
-  <section id="acara" class="dark-section">
-    <div class="container">
-      <div class="arch-card event-arch reveal">
-        <div class="arch-bg"></div>
-        <div class="arch-inner">
-          <h3 class="event-heading font-serif">Akad Nikah</h3>
-          <p class="event-date">JUMAT, 01 JANUARI 2027</p>
-          <p class="event-time">07:30 WIB – SELESAI</p>
-          <p class="event-loc"><strong>KEDIAMAN MEMPELAI WANITA</strong></p>
-          <a class="btn-gold" href="https://maps.app.goo.gl/bPihXMjCWF1rtfxPA" target="_blank" rel="noopener noreferrer">LIHAT LOKASI</a>
+          <p class="cover-note">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
         </div>
       </div>
 
-      <div class="arch-card event-arch reveal" style="margin-top: 2rem;">
-        <div class="arch-bg"></div>
-        <div class="arch-inner">
-          <h3 class="event-heading font-serif">Resepsi</h3>
-          <p class="event-date">MINGGU, 03 JANUARI 2027</p>
-          <p class="event-time">19:30 WIB – SELESAI</p>
-          <p class="event-loc"><strong>GEDUNG DIPONEGORO</strong></p>
-          <a class="btn-gold" href="https://maps.app.goo.gl/MycwkMQon8X9oAmv5" target="_blank" rel="noopener noreferrer">LIHAT LOKASI</a>
+      <!-- 2. HERO LANGIT MALAM, BULAN PURNAMA & PILAR KLASIK -->
+      <section class="moon-hero-section">
+        <div class="moon-bg"></div>
+        <div class="moon-content">
+          <div class="moon-arch-card reveal">
+            <img src="assets/floral-corner.png" alt="" class="floral-deco arch-floral-tl" aria-hidden="true" onerror="this.style.display='none'" />
+            <img src="assets/floral-corner.png" alt="" class="floral-deco arch-floral-br" aria-hidden="true" onerror="this.style.display='none'" />
+            <p class="mini-caps">THE WEDDING OF</p>
+            <h2 class="moon-names font-script">Icha</h2>
+            <p class="moon-amp font-serif">&amp;</p>
+            <h2 class="moon-names font-script">Yuda</h2>
+            <p class="moon-date">03 . 01 . 2027</p>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- TRANSISI LENGKUNG HALUS DARK -> LIGHT -->
-  <div class="wave-transition wave-dark-to-light" aria-hidden="true">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path d="M0,25 C360,90 1080,0 1440,55 L1440,90 L0,90 Z"></path>
-    </svg>
-  </div>
-
-  <!-- 7 & 8. OUR LOVE STORY + GALERI FOTO (SATU LATAR MENYATU HALUS) -->
-  <div class="light-flow-wrapper">
-    <section id="kisah" class="story-section">
-      <div class="container center reveal">
-        <p class="script-sub-dark font-script">Our</p>
-        <h2 class="section-serif-title" style="margin-top: -0.5rem;">Love Story</h2>
-        <div class="story-photo">
-          <img src="assets/prewed-1(1).jpg" alt="Our Love Story" onerror="this.style.display='none'" />
+      <!-- 3. FOTO PREWED + MONOGRAM I & Y + QS. AR-RUM: 21 -->
+      <section class="celestial-section quote-section">
+        <div class="feature-photo reveal">
+          <img src="assets/prewed-6.jpg" alt="Icha dan Yuda" onerror="this.style.display='none'" />
         </div>
-        <div class="story-block story-card-row">
-          <img class="story-thumb" src="assets/prewed-5.jpg" alt="Awal Cerita" onerror="this.style.display='none'" />
-          <div class="story-copy">
-            <h4>Awal Cerita</h4>
+
+        <div class="monogram-box reveal">
+          <div class="monogram font-serif">I &amp; Y</div>
+          <p class="ayat-text type-reveal">
+            “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+          </p>
+          <p class="ayat-ref">(Q.S. Ar-Rum : 21)</p>
+        </div>
+      </section>
+
+      <!-- 4. GROOM & BRIDE -->
+      <section id="mempelai" class="celestial-section couple-section center">
+        <div class="reveal">
+          <h2 class="gold-script-heading font-script">Bride &amp; Groom</h2>
+          <p class="bismillah-text">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+          <p class="section-lead type-reveal">
+            Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi pernikahan kami.
+          </p>
+        </div>
+
+        <div class="couple-card reveal">
+          <div class="oval-portrait">
+            <img src="assets/icha.jpg" alt="Annisa S.Pd" onerror="this.style.display='none'" />
+            <span class="portrait-fallback font-script">I</span>
+          </div>
+          <h3 class="couple-short font-script">Icha</h3>
+          <p class="couple-full font-serif">Annisa S.Pd</p>
+          <p class="couple-parents">Putri Kedua dari<br /><strong>Bapak Erosmala &amp; Ibu Nurmawan</strong></p>
+        </div>
+
+        <p class="couple-amp font-script reveal">&amp;</p>
+
+        <div class="couple-card reveal">
+          <div class="oval-portrait">
+            <img src="assets/yuda.jpg" alt="Yuda Setiawan Surbakti, S.M" onerror="this.style.display='none'" />
+            <span class="portrait-fallback font-script">Y</span>
+          </div>
+          <h3 class="couple-short font-script">Yuda</h3>
+          <p class="couple-full font-serif">Yuda Setiawan Surbakti, S.M</p>
+          <p class="couple-parents">Putra Kedua dari<br /><strong>Bapak Darius Surbakti (Alm) &amp; Ibu Juliana Br Sembiring</strong></p>
+        </div>
+      </section>
+
+      <!-- 5. SAVE THE DATE + BUNGA GARIS PUTIH + COUNTDOWN -->
+      <section id="save-date" class="celestial-section save-date-section center">
+        <div class="reveal">
+          <img src="assets/botanical-lineart.png" alt="" class="save-botanical" aria-hidden="true" onerror="this.style.display='none'" />
+          <h2 class="gold-script-heading font-script">Save The Date</h2>
+
+          <div class="countdown">
+            <div class="cd-box"><span id="cd-days" class="cd-num">00</span><span class="cd-lbl">Hari</span></div>
+            <div class="cd-box"><span id="cd-hours" class="cd-num">00</span><span class="cd-lbl">Jam</span></div>
+            <div class="cd-box"><span id="cd-mins" class="cd-num">00</span><span class="cd-lbl">Menit</span></div>
+            <div class="cd-box"><span id="cd-secs" class="cd-num">00</span><span class="cd-lbl">Detik</span></div>
+          </div>
+
+          <a href="#acara" class="btn-outline-pill">Save The Date</a>
+          <p class="section-lead" style="margin-top: 1.15rem;">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. AKAD NIKAH & RESEPSI (KARTU ARCH LANGIT MALAM) -->
+      <section id="acara" class="celestial-section events-section center">
+        <div class="event-arch-card reveal">
+          <h3 class="event-script font-script">Akad Nikah</h3>
+          <p class="event-day">JUMAT</p>
+          <p class="event-date-big font-serif">01</p>
+          <p class="event-month">JANUARI 2027</p>
+          <p class="event-time">Pukul 07:30 WIB – SELESAI</p>
+          <div class="event-divider"></div>
+          <p class="event-venue">KEDIAMAN MEMPELAI WANITA</p>
+          <a class="btn-map" href="https://maps.app.goo.gl/bPihXMjCWF1rtfxPA" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Google Maps</span>
+          </a>
+        </div>
+
+        <div class="event-arch-card reveal" style="margin-top: 1.75rem;">
+          <h3 class="event-script font-script">Resepsi</h3>
+          <p class="event-day">MINGGU</p>
+          <p class="event-date-big font-serif">03</p>
+          <p class="event-month">JANUARI 2027</p>
+          <p class="event-time">Pukul 19:30 WIB – SELESAI</p>
+          <div class="event-divider"></div>
+          <p class="event-venue">GEDUNG DIPONEGORO</p>
+          <a class="btn-map" href="https://maps.app.goo.gl/MycwkMQon8X9oAmv5" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Google Maps</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 7. OUR GALLERY (EDITORIAL BEBAS TERPOTONG + FULLSCREEN SLIDER) -->
+      <section id="galeri" class="celestial-section gallery-section center">
+        <div class="reveal">
+          <h2 class="gold-script-heading font-script">Our Gallery</h2>
+          <p class="section-lead">Ketuk foto untuk melihat tampilan penuh</p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- 8. LOVE STORY (EDITORIAL DARK CARDS) -->
+      <section id="kisah" class="celestial-section story-section center">
+        <div class="reveal">
+          <h2 class="gold-script-heading font-script">Love Story</h2>
+          <div class="story-header-photo">
+            <img src="assets/prewed-1(1).jpg" alt="Our Love Story" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <article class="story-editorial-card reveal">
+          <img class="story-card-img" src="assets/prewed-5.jpg" alt="Awal Cerita" onerror="this.style.display='none'" />
+          <div class="story-card-body">
+            <h3 class="story-title font-script">Awal Cerita</h3>
             <p>Semua berawal dari pertemuan sederhana yang membawa kami saling mengenal lebih dekat, berbagi cerita, dan bertumbuh bersama.</p>
           </div>
-        </div>
-        <div class="story-block story-card-row">
-          <img class="story-thumb" src="assets/prewed-6.jpg" alt="Lamaran" onerror="this.style.display='none'" />
-          <div class="story-copy">
-            <h4>Lamaran</h4>
+        </article>
+
+        <article class="story-editorial-card reveal">
+          <img class="story-card-img" src="assets/prewed-6.jpg" alt="Lamaran" onerror="this.style.display='none'" />
+          <div class="story-card-body">
+            <h3 class="story-title font-script">Lamaran</h3>
             <p>Dengan restu kedua orang tua, kami memantapkan hati untuk melangkah menuju ikatan yang lebih serius dalam doa dan niat baik.</p>
           </div>
-        </div>
-        <div class="story-block story-card-row">
-          <img class="story-thumb" src="assets/prewed-7.jpg" alt="Pernikahan" onerror="this.style.display='none'" />
-          <div class="story-copy">
-            <h4>Pernikahan</h4>
+        </article>
+
+        <article class="story-editorial-card reveal">
+          <img class="story-card-img" src="assets/prewed-7.jpg" alt="Pernikahan" onerror="this.style.display='none'" />
+          <div class="story-card-body">
+            <h3 class="story-title font-script">Pernikahan</h3>
             <p>InsyaAllah pada Jumat, 01 Januari 2027 kami melaksanakan akad dan pada Minggu, 03 Januari 2027 melaksanakan resepsi pernikahan untuk memulai keluarga yang sakinah, mawaddah, warahmah.</p>
           </div>
-        </div>
-      </div>
-    </section>
+        </article>
+      </section>
 
-    <section id="galeri" class="gallery-section">
-      <div class="container center reveal">
-        <h2 class="section-serif-title">Galeri Foto</h2>
-        <div id="gallery-grid" class="gallery-grid"></div>
-      </div>
-    </section>
-  </div>
+      <!-- 9. WEDDING GIFT (KARTU PUTIH ATM BRI & BCA ALA REFERENSI) -->
+      <section id="hadiah" class="gift-white-section center">
+        <div class="gift-inner reveal">
+          <h2 class="gift-script font-script">Wedding Gift</h2>
+          <p class="gift-desc">
+            Kehadiran Anda merupakan hadiah terindah. Namun, apabila Anda hendak memberikan tanda kasih kepada kami, dapat melalui fitur di bawah ini:
+          </p>
 
-  <!-- TRANSISI LENGKUNG HALUS LIGHT -> DARK -->
-  <div class="wave-transition wave-light-to-dark" aria-hidden="true">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path d="M0,55 C360,0 1080,90 1440,25 L1440,90 L0,90 Z"></path>
-    </svg>
-  </div>
-
-  <!-- 9. WEDDING GIFT (LATAR VELVET + KARTU ATM BCA & DANA) -->
-  <section id="hadiah" class="velvet-section">
-    <div class="container reveal">
-      <div class="gift-card-shell">
-        <h2 class="section-serif-title">Wedding Gift</h2>
-        <p class="section-desc type-reveal">
-          Bagi Bapak/Ibu/Saudara(i) yang ingin mengirimkan hadiah pernikahan dapat melalui nomor rekening di bawah ini:
-        </p>
-        <button id="btn-toggle-gift" class="btn-gold" type="button">KLIK DISINI</button>
-
-        <div id="gift-panels" class="gift-panels">
           <div class="atm-card">
             <div class="atm-top">
               <span class="atm-chip"></span>
-              <strong class="atm-bank">BRI</strong>
+              <strong class="atm-bank">BANK BRI</strong>
             </div>
             <p class="atm-num" id="rek-bri">009301029354538</p>
-            <div class="atm-bottom">
-              <span>ANNISA</span>
-              <button class="btn-copy-mini" data-copy="rek-bri" type="button">Copy</button>
-            </div>
+            <p class="atm-holder">ANNISA</p>
+            <button class="btn-copy-dark" data-copy="rek-bri" type="button">Copy</button>
           </div>
 
           <div class="atm-card">
             <div class="atm-top">
               <span class="atm-chip"></span>
-              <strong class="atm-bank">BCA</strong>
+              <strong class="atm-bank">BANK BCA</strong>
             </div>
             <p class="atm-num" id="rek-bca">8000977552</p>
-            <div class="atm-bottom">
-              <span>YUDA SETIAWAN SURBAKTI</span>
-              <button class="btn-copy-mini" data-copy="rek-bca" type="button">Copy</button>
-            </div>
+            <p class="atm-holder">YUDA SETIAWAN SURBAKTI</p>
+            <button class="btn-copy-dark" data-copy="rek-bca" type="button">Copy</button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- 10. UCAPKAN SESUATU (COUNTER HADIR/TIDAK HADIR + RSVP) -->
-  <section id="rsvp" class="dark-section">
-    <div class="container reveal">
-      <div class="rsvp-shell">
-        <h2 class="section-serif-title">Ucapkan Sesuatu</h2>
-        <p class="section-desc">Berikan ucapan harapan dan do'a kepada kedua mempelai</p>
+      <!-- 10. UCAPAN & RSVP (TERHUBUNG LANGSUNG KE GOOGLE SHEETS) -->
+      <section id="rsvp" class="celestial-section rsvp-section center">
+        <div class="reveal">
+          <h2 class="gold-script-heading font-script">Ucapan</h2>
+          <p class="section-lead">Berikan doa &amp; ucapan terbaik untuk kedua mempelai</p>
 
-        <p id="comment-count" class="comment-count">1 Comments</p>
-        <div class="counter-grid">
-          <div class="counter-box count-yes">
-            <strong id="count-hadir">1</strong>
-            <span>Hadir</span>
+          <div class="rsvp-badge-row">
+            <span id="comment-count" class="rsvp-pill-badge">1 Ucapan</span>
+            <span class="rsvp-pill-badge badge-yes"><strong id="count-hadir">1</strong> Hadir</span>
+            <span class="rsvp-pill-badge badge-no"><strong id="count-tidak">0</strong> Tidak Hadir</span>
           </div>
-          <div class="counter-box count-no">
-            <strong id="count-tidak">0</strong>
-            <span>Tidak Hadir</span>
-          </div>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <input id="rsvp-name" type="text" placeholder="Nama" required />
+            <select id="rsvp-status">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+            <textarea id="rsvp-msg" rows="3" placeholder="Tulis ucapan" required></textarea>
+            <button id="rsvp-submit" class="btn-rsvp-submit" type="submit">Kirim</button>
+          </form>
+
+          <div id="wishes-list" class="wishes-list"></div>
         </div>
+      </section>
 
-        <form id="rsvp-form" class="rsvp-form">
-          <input id="rsvp-name" type="text" placeholder="Nama" required />
-          <textarea id="rsvp-msg" rows="3" placeholder="Ucapan" required></textarea>
-          <select id="rsvp-status">
-            <option value="Hadir">Hadir</option>
-            <option value="Tidak Hadir">Tidak Hadir</option>
-          </select>
-          <button id="rsvp-submit" class="btn-gold" type="submit" style="width: 100%;">Kirim</button>
-        </form>
-
-        <div id="wishes-list" class="wishes-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. PENUTUP AMPLOP TERBUKA & TURUT MENGUNDANG -->
-  <section class="dark-section closing-section">
-    <div class="container center reveal">
-      <div class="closing-envelope">
-        <img src="assets/floral-corner.png" alt="" class="floral-deco closing-floral-br" aria-hidden="true" onerror="this.style.display='none'" />
-        <div class="closing-card">
-          <div class="oval-portrait" style="width: 150px; height: 195px; margin-top: 0;">
-            <img src="assets/prewed-13.jpg" alt="Icha &amp; Yuda" onerror="this.style.display='none'" />
-          </div>
-          <p class="closing-text type-reveal">
-            Menjadi sebuah kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu. Atas kehadiran dan do'a restunya, kami mengucapkan terima kasih.
-          </p>
+      <!-- 11. PENUTUP "THANK YOU" (FOTO MOODY + SKETSA BUNGA PUTIH) -->
+      <section class="closing-photo-section center">
+        <div class="closing-bg-photo" style="background-image: url('assets/prewed-13.jpg');"></div>
+        <div class="closing-overlay"></div>
+        <div class="closing-inner reveal">
           <p class="turut-text">
             <strong>Turut Mengundang:</strong><br />
             Jayadi &amp; Nurmawan sekeluarga<br />
             Darius Surbakti (Alm) &amp; Juliana Br Sembiring sekeluarga
           </p>
-          <p class="closing-label">Sampai jumpa di hari pernikahan kami,</p>
-          <h2 class="script-title font-script" style="color: var(--gold-soft); margin-top: 0.25rem;">Icha &amp; Yuda</h2>
+          <img src="assets/botanical-lineart.png" alt="" class="closing-botanical" aria-hidden="true" onerror="this.style.display='none'" />
+          <p class="closing-thank">Thank You</p>
+          <h2 class="closing-names font-script">Icha &amp; Yuda</h2>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- LIGHTBOX SLIDER -->
-  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Galeri Foto">
-    <div class="modal-content">
-      <div id="lightbox-body" class="modal-body"></div>
-      <div class="modal-footer">
-        <button id="lb-prev" class="btn-gold" type="button">&larr;</button>
-        <span id="lb-caption" style="font-size: 0.84rem;"></span>
-        <div style="display:flex; gap:0.5rem;">
-          <button id="lb-next" class="btn-gold" type="button">&rarr;</button>
-          <button id="lb-close" class="btn-pill-dark" type="button">Tutup</button>
-        </div>
-      </div>
-    </div>
+    </main>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX SLIDER (ala Video 2) -->
+  <div id="lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Galeri Foto">
+    <div class="lb-counter" id="lb-caption">1 / 15</div>
+    <button id="lb-close" class="lb-close" type="button" aria-label="Tutup">&times;</button>
+    <button id="lb-prev" class="lb-arrow lb-prev" type="button" aria-label="Sebelumnya">&#10094;</button>
+    <div class="lb-stage" id="lightbox-body"></div>
+    <button id="lb-next" class="lb-arrow lb-next" type="button" aria-label="Berikutnya">&#10095;</button>
   </div>
 
   <!-- AUDIO & FLOATING MUSIC BUTTON -->
