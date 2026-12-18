@@ -257,10 +257,10 @@
       const text = document.getElementById(btn.getAttribute('data-copy')).textContent.trim();
       const done = () => {
         showToast('Copy Successfully!');
-        const orig = btn.textContent;
+        const orig = btn.innerHTML;
         btn.textContent = 'Copied ✓';
         btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+        setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done);
