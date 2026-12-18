@@ -120,13 +120,18 @@
     else { startMusic(); showToast('Musik diputar'); }
   });
 
-  // 4. Tombol Buka Undangan
+  // 4. Tombol Buka Undangan -> Picu Animasi Zoom Jendela -> Bulan Terbit -> Reruntuhan -> Arch
   const cover = document.getElementById('cover');
   const openBtn = document.getElementById('btn-open-invite');
+  const moonHero = document.getElementById('moon-hero');
   openBtn.addEventListener('click', () => {
     startMusic();
     cover.classList.add('opened');
-    document.body.classList.remove('locked');
+    if (moonHero) moonHero.classList.add('play-intro');
+    // Buka kunci scroll setelah animasi jendela + bulan selesai sedikit
+    setTimeout(() => {
+      document.body.classList.remove('locked');
+    }, 1200);
   });
 
   // 5. Countdown dengan Tick Pop
@@ -153,6 +158,28 @@
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
+  // Date Roll Animation on Akad (01) & Resepsi (03)
+  const dateRolls = document.querySelectorAll('.date-roll');
+  if ('IntersectionObserver' in window) {
+    const drObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10) || 1;
+          let cur = 0;
+          el.textContent = '00';
+          const iv = setInterval(() => {
+            cur++;
+            el.textContent = String(cur).padStart(2, '0');
+            if (cur >= target) clearInterval(iv);
+          }, 180);
+          drObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    dateRolls.forEach((el) => drObs.observe(el));
+  }
 
   // 6. Galeri Editorial Bebas Terpotong + Fullscreen Lightbox Slider
   const photos = [
@@ -205,7 +232,7 @@
     if (e.key === 'Escape') lightbox.classList.remove('active');
   });
 
-  // Staggered reveal for gallery items
+  // Staggered gallery reveal
   const gItems = document.querySelectorAll('.gallery-item');
   if ('IntersectionObserver' in window) {
     const gObs = new IntersectionObserver((entries) => {
@@ -249,29 +276,20 @@
     });
   });
 
-  // 8. RSVP & Counter (Sinkron Google Sheets)
+  // 8. RSVP & Counter (Google Sheets)
   const STORAGE_KEY = 'icha_yuda_wishes_arch_v1';
   let wishes = [
     { name: 'Keluarga Besar', status: 'Hadir', msg: 'Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }
   ];
-
   const wishesList = document.getElementById('wishes-list');
   function renderWishes() {
     wishesList.innerHTML = '';
-    let hadir = 0;
-    let tidak = 0;
+    let hadir = 0; let tidak = 0;
     wishes.forEach((w) => {
-      if (w.status === 'Hadir') hadir++;
-      else tidak++;
+      if (w.status === 'Hadir') hadir++; else tidak++;
       const div = document.createElement('div');
       div.className = 'wish-item';
-      div.innerHTML = `
-        <div class="wish-header">
-          <span class="wish-name"></span>
-          <span class="wish-badge"></span>
-        </div>
-        <p class="wish-msg"></p>
-      `;
+      div.innerHTML = `<div class="wish-header"><span class="wish-name"></span><span class="wish-badge"></span></div><p class="wish-msg"></p>`;
       div.querySelector('.wish-name').textContent = w.name;
       div.querySelector('.wish-badge').textContent = w.status;
       div.querySelector('.wish-msg').textContent = w.msg;
@@ -290,10 +308,7 @@
         if (Array.isArray(data) && data.length) wishes = data.reverse();
       } catch (e) {}
     } else {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) wishes = JSON.parse(saved);
-      } catch (e) {}
+      try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) wishes = JSON.parse(saved); } catch (e) {}
     }
     renderWishes();
   }
@@ -306,8 +321,7 @@
     const status = document.getElementById('rsvp-status').value;
     const msg = document.getElementById('rsvp-msg').value.trim();
     if (!name || !msg) return;
-    btn.disabled = true;
-    btn.textContent = 'Mengirim...';
+    btn.disabled = true; btn.textContent = 'Mengirim...';
     if (GOOGLE_SCRIPT_URL) {
       try { await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ name, status, msg }) }); } catch (err) {}
     }
@@ -315,12 +329,11 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch (err) {}
     renderWishes();
     document.getElementById('rsvp-msg').value = '';
-    btn.disabled = false;
-    btn.textContent = 'Kirim';
+    btn.disabled = false; btn.textContent = 'Kirim';
     showToast('Terima kasih atas ucapan dan doanya!');
   });
 
-  // 9. Animasi Ketik / Shimmer Per Huruf
+  // 9. Animasi Ketik Per Huruf
   function prepareTypeReveal(el) {
     let charIndex = 0;
     const totalLen = (el.textContent || '').trim().length || 1;
@@ -338,8 +351,7 @@
             for (const ch of token) {
               const c = document.createElement('span');
               c.className = 'tw-char';
-              const jitter = Math.round((Math.sin(charIndex * 1.9) + 1) * 70);
-              c.style.setProperty('--d', `${charIndex * stepMs + jitter}ms`);
+              c.style.setProperty('--d', `${charIndex * stepMs + Math.round((Math.sin(charIndex * 1.9) + 1) * 65)}ms`);
               c.textContent = ch;
               w.appendChild(c);
               charIndex++;
@@ -365,10 +377,7 @@
   if ('IntersectionObserver' in window) {
     const tObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-typed');
-          tObs.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('is-typed'); tObs.unobserve(entry.target); }
       });
     }, { threshold: 0.15 });
     typeEls.forEach((el) => tObs.observe(el));
@@ -376,7 +385,7 @@
     typeEls.forEach((el) => el.classList.add('is-typed'));
   }
 
-  // 10. Partikel Bintang / Kilau Emas Halus
+  // 10. Partikel Bintang
   const sparklesLayer = document.getElementById('sparkles-layer');
   if (sparklesLayer) {
     const glyphs = ['✦', '•', '✧'];
@@ -396,12 +405,10 @@
   // 11. Scroll Progress Bar Emas
   const progressBar = document.getElementById('scroll-progress');
   if (progressBar) {
-    const updateProgress = () => {
+    window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       progressBar.style.width = `${docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0}%`;
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
+    }, { passive: true });
   }
 })();
