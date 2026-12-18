@@ -1,6 +1,6 @@
 (function () {
   // === KONFIGURASI GOOGLE SHEETS ===
-  const GOOGLE_SCRIPT_URL = '';
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby2Bjox-t4lbp7ZXuX0Otr8xpdlVJUXU_WEfUSV5p97l2c0pu3C7kPH9__WLaFsohSC/exec';
 
   // 1. Scroll Reveal
   const reveals = document.querySelectorAll('.reveal');
